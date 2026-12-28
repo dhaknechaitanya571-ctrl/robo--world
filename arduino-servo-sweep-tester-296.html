@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Servo Sweep Tester | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Servo Sweep Tester: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-servo-sweep-tester-296.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>296. Arduino Servo Sweep Tester</h1>
+
+  <p><b>Category:</b> Arduino Motors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Servo motor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Servo signal → D9</li>
+<li>Servo power → suitable external 5V</li>
+<li>Common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Servo 0 te 180 ani parat 0 degree sweep karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Servo.h&gt;
+Servo m;
+void setup(){m.attach(9);}
+void loop(){
+ for(int a=0;a&lt;=180;a++){m.write(a);delay(15);}
+ for(int a=180;a&gt;=0;a--){m.write(a);delay(15);}
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

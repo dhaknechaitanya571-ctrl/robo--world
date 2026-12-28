@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Magnetic Switch Counter | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Magnetic Switch Counter: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-magnetic-switch-counter-325.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>325. Arduino Magnetic Switch Counter</h1>
+
+  <p><b>Category:</b> Arduino</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>reed switch</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Switch → D2 and GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Displays the current switch state for a simple counter experiment.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>
+const int SENSOR_PIN = 2;
+void setup() {
+  Serial.begin(9600);
+  pinMode(SENSOR_PIN, INPUT);
+}
+void loop() {
+  int value = digitalRead(SENSOR_PIN);
+  Serial.println(value);
+  delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

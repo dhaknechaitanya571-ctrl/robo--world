@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino LED Matrix Message | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino LED Matrix Message: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-led-matrix-message-184.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>184. Arduino LED Matrix Message</h1>
+
+  <p><b>Category:</b> Displays</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>MAX7219 8x8 LED matrix</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>DIN → D11</li>
+<li>CLK → D13</li>
+<li>CS → D10</li>
+<li>VCC → 5V</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>MAX7219 matrix var scrolling text display karto. MD_MAX72XX ani MD_Parola libraries lagtat.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;MD_Parola.h&gt;
+#include &lt;MD_MAX72xx.h&gt;
+#include &lt;SPI.h&gt;
+#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
+#define MAX_DEVICES 1
+#define CS_PIN 10
+MD_Parola p(HARDWARE_TYPE,CS_PIN,MAX_DEVICES);
+void setup(){p.begin();p.setIntensity(3);p.displayText(&quot;ROBO&quot;,PA_CENTER,80,0,PA_SCROLL_LEFT,PA_SCROLL_LEFT);}
+void loop(){if(p.displayAnimate())p.displayReset();}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

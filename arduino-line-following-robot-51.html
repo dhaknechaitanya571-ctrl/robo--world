@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Line Following Robot | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Line Following Robot: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-line-following-robot-51.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>51. Arduino Line Following Robot</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>IR sensor module x2</li>
+<li>L298N</li>
+<li>2 DC motors</li>
+<li>Robot chassis</li>
+<li>Battery pack</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Left IR OUT → D2</li>
+<li>Right IR OUT → D3</li>
+<li>L298N ENA → D5</li>
+<li>IN1 → D7</li>
+<li>IN2 → D8</li>
+<li>ENB → D6</li>
+<li>IN3 → D9</li>
+<li>IN4 → D10</li>
+<li>Motors → L298N outputs</li>
+<li>Arduino GND → L298N GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>IR sensors line detect kartat. Arduino sensor readings nusar motors control karto. हा demo सुरक्षित, सपाट test track वर वापर.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int L=2,R=3;
+const int ENA=5,IN1=7,IN2=8,ENB=6,IN3=9,IN4=10;
+void setup(){
+ pinMode(L,INPUT); pinMode(R,INPUT);
+ pinMode(ENA,OUTPUT); pinMode(ENB,OUTPUT);
+ pinMode(IN1,OUTPUT); pinMode(IN2,OUTPUT);
+ pinMode(IN3,OUTPUT); pinMode(IN4,OUTPUT);
+}
+void forward(){
+ digitalWrite(IN1,HIGH); digitalWrite(IN2,LOW);
+ digitalWrite(IN3,HIGH); digitalWrite(IN4,LOW);
+ analogWrite(ENA,130); analogWrite(ENB,130);
+}
+void left(){
+ digitalWrite(IN1,LOW); digitalWrite(IN2,LOW);
+ digitalWrite(IN3,HIGH); digitalWrite(IN4,LOW);
+}
+void right(){
+ digitalWrite(IN1,HIGH); digitalWrite(IN2,LOW);
+ digitalWrite(IN3,LOW); digitalWrite(IN4,LOW);
+}
+void stopMotor(){
+ analogWrite(ENA,0); analogWrite(ENB,0);
+}
+void loop(){
+ int l=digitalRead(L),r=digitalRead(R);
+ if(l==LOW &amp;&amp; r==LOW) forward();
+ else if(l==LOW &amp;&amp; r==HIGH) left();
+ else if(l==HIGH &amp;&amp; r==LOW) right();
+ else stopMotor();
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

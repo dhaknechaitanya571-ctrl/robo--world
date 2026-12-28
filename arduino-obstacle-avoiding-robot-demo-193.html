@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Obstacle Avoiding Robot Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Obstacle Avoiding Robot Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-obstacle-avoiding-robot-demo-193.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>193. Arduino Obstacle Avoiding Robot Demo</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04</li>
+<li>L298N</li>
+<li>2 DC motors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>TRIG → D11</li>
+<li>ECHO → D12</li>
+<li>ENA → D5</li>
+<li>IN1 → D7</li>
+<li>IN2 → D8</li>
+<li>ENB → D6</li>
+<li>IN3 → D9</li>
+<li>IN4 → D10</li>
+<li>Motors → L298N outputs</li>
+<li>Common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Ultrasonic sensor obstacle distance check karto. Obstacle samor asel tar robot stop karun turn command deto. Wheels ground var thevnyapurvi stand var test kara.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int trig=11,echo=12;
+const int enA=5,a=7,b=8,enB=6,c=9,d=10;
+void setup(){
+ pinMode(trig,OUTPUT);pinMode(echo,INPUT);
+ pinMode(enA,OUTPUT);pinMode(enB,OUTPUT);
+ pinMode(a,OUTPUT);pinMode(b,OUTPUT);pinMode(c,OUTPUT);pinMode(d,OUTPUT);
+}
+long dist(){
+ digitalWrite(trig,LOW);delayMicroseconds(2);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ return t? t*0.0343/2:999;
+}
+void forward(){
+ digitalWrite(a,HIGH);digitalWrite(b,LOW);
+ digitalWrite(c,HIGH);digitalWrite(d,LOW);
+ analogWrite(enA,110);analogWrite(enB,110);
+}
+void stopCar(){analogWrite(enA,0);analogWrite(enB,0);}
+void turn(){
+ digitalWrite(a,HIGH);digitalWrite(b,LOW);
+ digitalWrite(c,LOW);digitalWrite(d,HIGH);
+ analogWrite(enA,110);analogWrite(enB,110);
+}
+void loop(){
+ if(dist()&lt;25){stopCar();delay(300);turn();delay(500);stopCar();}
+ else forward();
+ delay(50);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

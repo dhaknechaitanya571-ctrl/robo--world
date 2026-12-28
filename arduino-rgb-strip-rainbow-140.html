@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino RGB Strip Rainbow | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino RGB Strip Rainbow: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-rgb-strip-rainbow-140.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>140. Arduino RGB Strip Rainbow</h1>
+
+  <p><b>Category:</b> LED</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>WS2812B strip</li>
+<li>External 5V supply</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>DIN → D6</li>
+<li>5V → suitable external 5V</li>
+<li>GND → common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>LED strip rainbow animation show karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+Adafruit_NeoPixel strip(8,6,NEO_GRB+NEO_KHZ800);
+uint32_t wheel(byte p){
+ p=255-p;
+ if(p&lt;85)return strip.Color(255-p*3,0,p*3);
+ if(p&lt;170){p-=85;return strip.Color(0,p*3,255-p*3);}
+ p-=170;return strip.Color(p*3,255-p*3,0);
+}
+void setup(){strip.begin();strip.show();}
+void loop(){
+ for(int j=0;j&lt;256;j++){
+  for(int i=0;i&lt;8;i++)strip.setPixelColor(i,wheel((i*32+j)&amp;255));
+  strip.show();delay(20);
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

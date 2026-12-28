@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino OLED Sensor Display | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino OLED Sensor Display: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-oled-sensor-display-119.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>119. Arduino OLED Sensor Display</h1>
+
+  <p><b>Category:</b> Displays</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>SSD1306 OLED</li>
+<li>LDR</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>OLED SDA → A4</li>
+<li>OLED SCL → A5</li>
+<li>LDR divider output → A0</li>
+<li>Common GND</li>
+<li>Supply as modules rated</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>LDR reading OLED display var dakhavto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+Adafruit_SSD1306 d(128,64,&amp;Wire,-1);
+void setup(){d.begin(SSD1306_SWITCHCAPVCC,0x3C);}
+void loop(){
+ int v=analogRead(A0);
+ d.clearDisplay();d.setTextSize(2);d.setTextColor(SSD1306_WHITE);
+ d.setCursor(0,15);d.print(&quot;Light:&quot;);
+ d.setCursor(0,40);d.print(v);d.display();delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
