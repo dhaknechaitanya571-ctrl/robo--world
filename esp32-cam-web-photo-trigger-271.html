@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32-CAM Web Photo Trigger | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32-CAM Web Photo Trigger: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-cam-web-photo-trigger-271.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>271. ESP32-CAM Web Photo Trigger</h1>
+
+  <p><b>Category:</b> ESP32-CAM</p>
+  <p><b>Difficulty:</b> Advanced</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32-CAM AI Thinker</li>
+<li>Push button</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Button → GPIO 13 and GND</li>
+<li>Camera onboard connector</li>
+<li>Stable 5V supply</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Button press event camera capture function trigger karto. Camera setup example board-specific aahe.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &quot;esp_camera.h&quot;
+const int button=13;
+void setup(){
+ Serial.begin(115200);pinMode(button,INPUT_PULLUP);
+ // Initialize camera using AI Thinker camera pin configuration.
+}
+void loop(){
+ if(digitalRead(button)==LOW){
+  Serial.println(&quot;Capture requested&quot;);
+  // After successful esp_camera_init():
+  camera_fb_t *f=esp_camera_fb_get();
+  if(f){Serial.println(f-&gt;len);esp_camera_fb_return(f);}
+  delay(500);
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

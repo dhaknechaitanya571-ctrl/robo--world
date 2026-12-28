@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Dual Ultrasonic Monitor | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Dual Ultrasonic Monitor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-dual-ultrasonic-monitor-237.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>237. ESP32 Dual Ultrasonic Monitor</h1>
+
+  <p><b>Category:</b> ESP32 Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>2 HC-SR04 sensors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Front TRIG → GPIO 5</li>
+<li>Front ECHO → GPIO 18 via divider</li>
+<li>Rear TRIG → GPIO 19</li>
+<li>Rear ECHO → GPIO 21 via divider</li>
+<li>GND common</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Front ani rear distance monitor karto. Echo inputs 3.3V safe kara.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>long readD(int tr,int ec){
+ digitalWrite(tr,LOW);delayMicroseconds(2);
+ digitalWrite(tr,HIGH);delayMicroseconds(10);digitalWrite(tr,LOW);
+ long t=pulseIn(ec,HIGH,30000);
+ return t?t*0.0343/2:-1;
+}
+void setup(){
+ Serial.begin(115200);
+ pinMode(5,OUTPUT);pinMode(18,INPUT);
+ pinMode(19,OUTPUT);pinMode(21,INPUT);
+}
+void loop(){
+ Serial.print(&quot;Front: &quot;);Serial.println(readD(5,18));
+ delay(50);
+ Serial.print(&quot;Rear: &quot;);Serial.println(readD(19,21));
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

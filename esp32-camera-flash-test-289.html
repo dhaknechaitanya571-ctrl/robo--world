@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Camera Flash Test | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Camera Flash Test: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-camera-flash-test-289.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>289. ESP32 Camera Flash Test</h1>
+
+  <p><b>Category:</b> ESP32-CAM</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32-CAM AI Thinker</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Onboard flash LED GPIO 4</li>
+<li>Stable 5V supply</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Flash LED short pulses test karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>void setup(){pinMode(4,OUTPUT);}
+void loop(){
+ digitalWrite(4,HIGH);delay(100);
+ digitalWrite(4,LOW);delay(900);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

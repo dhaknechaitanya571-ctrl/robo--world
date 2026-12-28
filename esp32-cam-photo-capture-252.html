@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32-CAM Photo Capture | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32-CAM Photo Capture: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-cam-photo-capture-252.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>252. ESP32-CAM Photo Capture</h1>
+
+  <p><b>Category:</b> ESP32-CAM</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32-CAM AI Thinker</li>
+<li>MicroSD card optional</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Use board camera connector</li>
+<li>Power → stable 5V supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Camera ek JPEG photo capture karun Serial output madhye result show karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &quot;esp_camera.h&quot;
+void setup(){
+ Serial.begin(115200);
+ camera_config_t c={};
+ c.ledc_channel=LEDC_CHANNEL_0;c.ledc_timer=LEDC_TIMER_0;
+ c.pin_d0=5;c.pin_d1=18;c.pin_d2=19;c.pin_d3=21;
+ c.pin_d4=36;c.pin_d5=39;c.pin_d6=34;c.pin_d7=35;
+ c.pin_xclk=0;c.pin_pclk=22;c.pin_vsync=25;c.pin_href=23;
+ c.pin_sccb_sda=26;c.pin_sccb_scl=27;c.pin_pwdn=32;c.pin_reset=-1;
+ c.xclk_freq_hz=20000000;c.pixel_format=PIXFORMAT_JPEG;
+ c.frame_size=FRAMESIZE_QVGA;c.jpeg_quality=12;c.fb_count=1;
+ if(esp_camera_init(&amp;c)!=ESP_OK){Serial.println(&quot;Camera failed&quot;);return;}
+ camera_fb_t *f=esp_camera_fb_get();
+ if(f){Serial.print(&quot;Photo bytes: &quot;);Serial.println(f-&gt;len);esp_camera_fb_return(f);}
+}
+void loop(){}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
