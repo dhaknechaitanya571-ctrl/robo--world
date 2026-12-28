@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Smart Medicine Reminder Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Smart Medicine Reminder Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-smart-medicine-reminder-demo-161.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>161. Arduino Smart Medicine Reminder Demo</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>RTC DS3231</li>
+<li>Buzzer</li>
+<li>LED</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>RTC SDA → A4</li>
+<li>RTC SCL → A5</li>
+<li>Buzzer + → D8</li>
+<li>LED → D6 through resistor</li>
+<li>Common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>RTC time configured reminder time shi match zalyavar buzzer ani LED alert detat. Ha reminder demo aahe, medical advice nahi.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;RTClib.h&gt;
+RTC_DS3231 rtc;
+const int bz=8,led=6;
+void setup(){
+ Wire.begin();rtc.begin();
+ pinMode(bz,OUTPUT);pinMode(led,OUTPUT);
+}
+void loop(){
+ DateTime n=rtc.now();
+ bool alarm=(n.hour()==9&amp;&amp;n.minute()==0);
+ digitalWrite(led,alarm);
+ if(alarm)tone(bz,1000);else noTone(bz);
+ delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

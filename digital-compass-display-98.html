@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Compass Display | ROBO WORLD</title>
+<meta name="description" content="Learn Digital Compass Display: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/digital-compass-display-98.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>98. Digital Compass Display</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HMC5883L compass module</li>
+<li>Serial Monitor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>SDA → A4</li>
+<li>SCL → A5</li>
+<li>VCC → module rated supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Compass module magnetic field readings Serial Monitor var pathavto. Sensor library ani calibration lagel.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+void setup(){Wire.begin();Serial.begin(9600);}
+void loop(){
+ Wire.beginTransmission(0x1E);
+ Wire.write(0x03);
+ Wire.endTransmission();
+ Wire.requestFrom(0x1E,6);
+ if(Wire.available()==6){
+  int x=(Wire.read()&lt;&lt;8)|Wire.read();
+  int z=(Wire.read()&lt;&lt;8)|Wire.read();
+  int y=(Wire.read()&lt;&lt;8)|Wire.read();
+  Serial.print(&quot;X:&quot;);Serial.print(x);
+  Serial.print(&quot; Y:&quot;);Serial.print(y);
+  Serial.print(&quot; Z:&quot;);Serial.println(z);
+ }
+ delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

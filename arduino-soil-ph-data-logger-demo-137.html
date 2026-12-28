@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Soil pH Data Logger Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Soil pH Data Logger Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-soil-ph-data-logger-demo-137.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>137. Arduino Soil pH Data Logger Demo</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Advanced</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Analog pH sensor interface board</li>
+<li>Serial Monitor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>pH module analog output → A0</li>
+<li>VCC → module rated supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Analog output display karto. Accurate pH sathi buffer solutions ne calibration ani sensor handling instructions avashyak aahet.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>void setup(){Serial.begin(9600);}
+void loop(){
+ int raw=analogRead(A0);
+ float voltage=raw*(5.0/1023.0);
+ Serial.print(&quot;Raw: &quot;);Serial.print(raw);
+ Serial.print(&quot; Voltage: &quot;);Serial.println(voltage,3);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

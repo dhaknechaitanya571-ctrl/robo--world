@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Garden Light | ROBO WORLD</title>
+<meta name="description" content="Learn Automatic Garden Light: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/automatic-garden-light-53.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>53. Automatic Garden Light</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>LDR</li>
+<li>10k resistor</li>
+<li>LED</li>
+<li>220 ohm resistor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LDR one side → 5V</li>
+<li>LDR other side → A0</li>
+<li>10k resistor A0 → GND</li>
+<li>LED anode → D6 through 220 ohm</li>
+<li>LED cathode → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>LDR surrounding light measure karto. Andhar zala ki LED on hoto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int ldr=A0,led=6;
+void setup(){pinMode(led,OUTPUT);Serial.begin(9600);}
+void loop(){
+ int v=analogRead(ldr);
+ Serial.println(v);
+ digitalWrite(led,v&lt;400?HIGH:LOW);
+ delay(200);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Fan Controller | ROBO WORLD</title>
+<meta name="description" content="Learn Automatic Fan Controller: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/automatic-fan-controller-38.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>38. Automatic Fan Controller</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>LM35</li>
+<li>NPN transistor or suitable motor driver</li>
+<li>DC fan</li>
+<li>Flyback diode</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LM35 left pin -&gt; 5V</li>
+<li>LM35 middle pin -&gt; A0</li>
+<li>LM35 right pin -&gt; GND</li>
+<li>Driver control input -&gt; D9</li>
+<li>Fan -&gt; suitable driver output and external supply</li>
+<li>Supply GND -&gt; Arduino GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>तापमान वाढल्यावर Arduino fan चालू करतो. Fan थेट Arduino pin ला जोडू नका.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int sensor=A0,fan=9;
+void setup(){pinMode(fan,OUTPUT);}
+void loop(){
+ float temp=analogRead(sensor)*5.0/1023.0*100.0;
+ if(temp&gt;30)digitalWrite(fan,HIGH);
+ else digitalWrite(fan,LOW);
+ delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Stepper Button Counter | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Stepper Button Counter: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-stepper-button-counter-190.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>190. Arduino Stepper Button Counter</h1>
+
+  <p><b>Category:</b> Motors</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>28BYJ-48</li>
+<li>ULN2003</li>
+<li>Push button</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>IN1 → D8</li>
+<li>IN2 → D9</li>
+<li>IN3 → D10</li>
+<li>IN4 → D11</li>
+<li>Button → D2 and GND</li>
+<li>Driver supply → rated supply</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Each button press stepper motor la fixed steps move karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Stepper.h&gt;
+Stepper m(2048,8,10,9,11);
+const int btn=2;
+int last=HIGH;
+void setup(){m.setSpeed(8);pinMode(btn,INPUT_PULLUP);}
+void loop(){
+ int n=digitalRead(btn);
+ if(last==HIGH&amp;&amp;n==LOW){m.step(256);delay(200);}
+ last=n;
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

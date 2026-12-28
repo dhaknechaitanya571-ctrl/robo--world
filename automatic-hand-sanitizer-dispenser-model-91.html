@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Hand Sanitizer Dispenser Model | ROBO WORLD</title>
+<meta name="description" content="Learn Automatic Hand Sanitizer Dispenser Model: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/automatic-hand-sanitizer-dispenser-model-91.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>91. Automatic Hand Sanitizer Dispenser Model</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Ultrasonic sensor HC-SR04</li>
+<li>Servo motor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>TRIG → D11</li>
+<li>ECHO → D12</li>
+<li>Servo signal → D3</li>
+<li>Servo VCC → suitable 5V</li>
+<li>All GND common</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Sensor samor haat detect karto ani servo dispenser model cha lever halavto. Ha dry model demo aahe.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Servo.h&gt;
+Servo s;
+const int trig=11,echo=12;
+void setup(){pinMode(trig,OUTPUT);pinMode(echo,INPUT);s.attach(3);s.write(0);}
+void loop(){
+ digitalWrite(trig,LOW);delayMicroseconds(2);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ float d=t*0.0343/2;
+ if(t&gt;0 &amp;&amp; d&lt;12){s.write(90);delay(700);s.write(0);delay(1000);}
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

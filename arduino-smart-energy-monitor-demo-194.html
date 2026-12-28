@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Smart Energy Monitor Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Smart Energy Monitor Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-smart-energy-monitor-demo-194.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>194. Arduino Smart Energy Monitor Demo</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Analog voltage sensor module</li>
+<li>Serial Monitor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Voltage sensor output → A0</li>
+<li>Sensor VCC → rated supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Voltage module output analog reading monitor karto. Ha voltage-only demo aahe, mains power meter nahi.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>void setup(){Serial.begin(9600);}
+void loop(){
+ int raw=analogRead(A0);
+ float v=raw*(5.0/1023.0);
+ Serial.print(&quot;Sensor output voltage: &quot;);
+ Serial.println(v);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

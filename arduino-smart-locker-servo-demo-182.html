@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Smart Locker Servo Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Smart Locker Servo Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-smart-locker-servo-demo-182.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>182. Arduino Smart Locker Servo Demo</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>4x4 keypad</li>
+<li>Servo motor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Keypad rows → D9,D8,D7,D6</li>
+<li>Columns → D5,D4,D3,D2</li>
+<li>Servo signal → D10</li>
+<li>Servo supply → suitable 5V</li>
+<li>Common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Demo PIN 1234 enter kelyas servo latch model open karto. हा वास्तविक सुरक्षा lock नाही.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Keypad.h&gt;
+#include &lt;Servo.h&gt;
+const byte R=4,C=4;
+char keys[R][C]={{&#39;1&#39;,&#39;2&#39;,&#39;3&#39;,&#39;A&#39;},{&#39;4&#39;,&#39;5&#39;,&#39;6&#39;,&#39;B&#39;},{&#39;7&#39;,&#39;8&#39;,&#39;9&#39;,&#39;C&#39;},{&#39;*&#39;,&#39;0&#39;,&#39;#&#39;,&#39;D&#39;}};
+byte rp[R]={9,8,7,6},cp[C]={5,4,3,2};
+Keypad kp=Keypad(makeKeymap(keys),rp,cp,R,C);
+Servo lockServo;
+String pin=&quot;&quot;;
+void setup(){lockServo.attach(10);lockServo.write(0);}
+void loop(){
+ char k=kp.getKey();
+ if(k){
+  if(k==&#39;#&#39;){
+   if(pin==&quot;1234&quot;)lockServo.write(90);
+   else lockServo.write(0);
+   pin=&quot;&quot;;
+  }else if(k==&#39;*&#39;)pin=&quot;&quot;;
+  else if(pin.length()&lt;4)pin+=k;
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Voltmeter | ROBO WORLD</title>
+<meta name="description" content="Learn Digital Voltmeter: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/digital-voltmeter-33.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>33. Digital Voltmeter</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>16x2 LCD with I2C module</li>
+<li>Safe low-voltage test source</li>
+<li>Resistors for voltage divider</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LCD VCC -&gt; 5V</li>
+<li>LCD GND -&gt; GND</li>
+<li>LCD SDA -&gt; A4</li>
+<li>LCD SCL -&gt; A5</li>
+<li>Voltage divider output -&gt; A0</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Voltage divider च्या मदतीने कमी DC voltage मोजून LCD वर दाखवता येते. A0 वर 5V पेक्षा जास्त देऊ नका.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27,16,2);
+float factor=2.0;
+void setup(){lcd.init();lcd.backlight();}
+void loop(){
+ int raw=analogRead(A0);
+ float v=raw*(5.0/1023.0)*factor;
+ lcd.setCursor(0,0);
+ lcd.print(&quot;Voltage:       &quot;);
+ lcd.setCursor(0,1);
+ lcd.print(v,2);lcd.print(&quot; V       &quot;);
+ delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

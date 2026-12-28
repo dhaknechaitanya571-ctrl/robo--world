@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronic Dice with 7 Segment Display | ROBO WORLD</title>
+<meta name="description" content="Learn Electronic Dice with 7 Segment Display: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/electronic-dice-with-7-segment-display-49.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>49. Electronic Dice with 7 Segment Display</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Common cathode 7-segment display</li>
+<li>7 x 220 ohm resistors</li>
+<li>Push button</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Segments a,b,c,d,e,f,g -&gt; D3,D4,D5,D6,D7,D8,D9 through resistors</li>
+<li>Common cathode pins -&gt; GND</li>
+<li>Button one side -&gt; D2</li>
+<li>Button other side -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>बटण दाबल्यावर 1 ते 6 random number 7-segment display वर दाखवतो. Display pin layout तपासून जोडा.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int seg[]={3,4,5,6,7,8,9};
+byte digits[7][7]={
+ {0,0,0,0,0,0,0},
+ {0,1,1,0,0,0,0},
+ {1,1,0,1,1,0,1},
+ {1,1,1,1,0,0,1},
+ {0,1,1,0,0,1,1},
+ {1,0,1,1,0,1,1},
+ {1,0,1,1,1,1,1}
+};
+int button=2;
+void setup(){
+ for(int i=0;i&lt;7;i++)pinMode(seg[i],OUTPUT);
+ pinMode(button,INPUT_PULLUP);
+ randomSeed(analogRead(A0));
+}
+void showDigit(int n){
+ for(int i=0;i&lt;7;i++)digitalWrite(seg[i],digits[n][i]);
+}
+void loop(){
+ if(digitalRead(button)==LOW){
+  int n=random(1,7);
+  showDigit(n);
+  delay(300);
+  while(digitalRead(button)==LOW){}
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

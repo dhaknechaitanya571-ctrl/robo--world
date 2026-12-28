@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Seven Segment Counter | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Seven Segment Counter: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-seven-segment-counter-120.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>120. Arduino Seven Segment Counter</h1>
+
+  <p><b>Category:</b> Displays</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Common cathode 7-segment display</li>
+<li>7 resistors</li>
+<li>Push button</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Segments a-g → D3-D9 through resistors</li>
+<li>Common cathode → GND</li>
+<li>Button → D2 and GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Button press counter increment karto. Segment mapping display model nusar verify kara.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int seg[]={3,4,5,6,7,8,9};
+const byte nums[10][7]={
+{1,1,1,1,1,1,0},{0,1,1,0,0,0,0},{1,1,0,1,1,0,1},
+{1,1,1,1,0,0,1},{0,1,1,0,0,1,1},{1,0,1,1,0,1,1},
+{1,0,1,1,1,1,1},{1,1,1,0,0,0,0},{1,1,1,1,1,1,1},
+{1,1,1,1,0,1,1}};
+int n=0,last=HIGH;
+void show(int x){for(int i=0;i&lt;7;i++)digitalWrite(seg[i],nums[x][i]);}
+void setup(){
+ for(int i=0;i&lt;7;i++)pinMode(seg[i],OUTPUT);
+ pinMode(2,INPUT_PULLUP);show(0);
+}
+void loop(){
+ int now=digitalRead(2);
+ if(last==HIGH &amp;&amp; now==LOW){n=(n+1)%10;show(n);delay(200);}
+ last=now;
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

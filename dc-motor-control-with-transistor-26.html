@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC Motor Control with Transistor | ROBO WORLD</title>
+<meta name="description" content="Learn DC Motor Control with Transistor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/dc-motor-control-with-transistor-26.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>26. DC Motor Control with Transistor</h1>
+
+  <p><b>Category:</b> Motors</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Small DC motor</li>
+<li>NPN transistor suitable for motor</li>
+<li>Base resistor</li>
+<li>Flyback diode</li>
+<li>External motor supply</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>D9 -&gt; base resistor -&gt; transistor base</li>
+<li>Emitter -&gt; GND</li>
+<li>Collector -&gt; motor negative</li>
+<li>Motor positive -&gt; suitable motor supply positive</li>
+<li>Diode across motor: cathode to motor positive, anode to motor negative</li>
+<li>Supply GND -&gt; Arduino GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Arduino PWM signal transistor द्वारे motor चा वेग नियंत्रित करतो. Motor Arduino pin ला थेट जोडू नका.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int motor=9;
+void setup(){pinMode(motor,OUTPUT);}
+void loop(){
+ analogWrite(motor,100); delay(2000);
+ analogWrite(motor,180); delay(2000);
+ analogWrite(motor,0); delay(2000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

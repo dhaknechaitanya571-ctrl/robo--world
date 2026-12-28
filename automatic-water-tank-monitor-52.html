@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Water Tank Monitor | ROBO WORLD</title>
+<meta name="description" content="Learn Automatic Water Tank Monitor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/automatic-water-tank-monitor-52.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>52. Automatic Water Tank Monitor</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04 ultrasonic sensor</li>
+<li>LED</li>
+<li>220 ohm resistor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>TRIG → D9</li>
+<li>ECHO → D10</li>
+<li>LED anode → D6 through resistor</li>
+<li>LED cathode → GND</li>
+<li>VCC → 5V</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Ultrasonic sensor tank madhil distance mapto. Distance kami asel tar LED tank bharat aslyacha indication dete.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int trig=9,echo=10,led=6;
+void setup(){
+ pinMode(trig,OUTPUT); pinMode(echo,INPUT);
+ pinMode(led,OUTPUT); Serial.begin(9600);
+}
+void loop(){
+ digitalWrite(trig,LOW); delayMicroseconds(2);
+ digitalWrite(trig,HIGH); delayMicroseconds(10);
+ digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ float d=t*0.0343/2;
+ Serial.println(d);
+ digitalWrite(led,(t&gt;0 &amp;&amp; d&lt;10)?HIGH:LOW);
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Ultrasonic Servo Radar | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Ultrasonic Servo Radar: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-ultrasonic-servo-radar-76.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>76. Arduino Ultrasonic Servo Radar</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04</li>
+<li>SG90 servo</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Servo signal → D3</li>
+<li>Servo VCC → suitable 5V</li>
+<li>Servo GND → GND</li>
+<li>TRIG → D11</li>
+<li>ECHO → D12</li>
+<li>Sensor VCC → 5V</li>
+<li>Sensor GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Servo sensor la vegveglya angles la firavto ani distance serial monitor var dakhavto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Servo.h&gt;
+Servo scan;
+const int trig=11,echo=12;
+long distanceCM(){
+ digitalWrite(trig,LOW);delayMicroseconds(2);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ return t==0?-1:t*0.0343/2;
+}
+void setup(){
+ scan.attach(3);pinMode(trig,OUTPUT);pinMode(echo,INPUT);Serial.begin(9600);
+}
+void loop(){
+ for(int a=20;a&lt;=160;a+=10){
+  scan.write(a);delay(250);
+  Serial.print(a);Serial.print(&quot;,&quot;);Serial.println(distanceCM());
+ }
+ for(int a=160;a&gt;=20;a-=10){
+  scan.write(a);delay(250);
+  Serial.print(a);Serial.print(&quot;,&quot;);Serial.println(distanceCM());
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

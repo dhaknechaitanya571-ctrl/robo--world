@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluetooth LED Control | ROBO WORLD</title>
+<meta name="description" content="Learn Bluetooth LED Control: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/bluetooth-led-control-41.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>41. Bluetooth LED Control</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-05 Bluetooth module</li>
+<li>LED</li>
+<li>220 ohm resistor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-05 VCC -&gt; 5V breakout board input</li>
+<li>HC-05 GND -&gt; GND</li>
+<li>HC-05 TXD -&gt; Arduino D10</li>
+<li>Arduino D11 -&gt; voltage divider -&gt; HC-05 RXD</li>
+<li>LED anode -&gt; resistor -&gt; D8</li>
+<li>LED cathode -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Bluetooth terminal मधून 1 पाठवल्यावर LED चालू आणि 0 पाठवल्यावर बंद होतो. HC-05 RX साठी योग्य logic-level voltage divider वापरा.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial bt(10,11);
+int led=8;
+void setup(){
+ pinMode(led,OUTPUT);
+ bt.begin(9600);
+}
+void loop(){
+ if(bt.available()){
+  char c=bt.read();
+  if(c==&#39;1&#39;)digitalWrite(led,HIGH);
+  if(c==&#39;0&#39;)digitalWrite(led,LOW);
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

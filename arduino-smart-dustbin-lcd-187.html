@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Smart Dustbin LCD | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Smart Dustbin LCD: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-smart-dustbin-lcd-187.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>187. Arduino Smart Dustbin LCD</h1>
+
+  <p><b>Category:</b> Displays</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04</li>
+<li>16x2 LCD I2C</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>TRIG → D9</li>
+<li>ECHO → D10</li>
+<li>LCD SDA → A4</li>
+<li>LCD SCL → A5</li>
+<li>VCC/GND common</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Dustbin fill distance LCD var display karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27,16,2);
+void setup(){pinMode(9,OUTPUT);pinMode(10,INPUT);lcd.init();lcd.backlight();}
+void loop(){
+ digitalWrite(9,LOW);delayMicroseconds(2);
+ digitalWrite(9,HIGH);delayMicroseconds(10);digitalWrite(9,LOW);
+ long t=pulseIn(10,HIGH,30000);
+ float d=t*0.0343/2;
+ lcd.setCursor(0,0);lcd.print(&quot;Fill distance:&quot;);
+ lcd.setCursor(0,1);
+ if(t==0)lcd.print(&quot;No reading&quot;);
+ else{lcd.print(d);lcd.print(&quot; cm     &quot;);}
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

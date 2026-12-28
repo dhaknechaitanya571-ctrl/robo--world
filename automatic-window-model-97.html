@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Window Model | ROBO WORLD</title>
+<meta name="description" content="Learn Automatic Window Model: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/automatic-window-model-97.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>97. Automatic Window Model</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Rain sensor</li>
+<li>Servo motor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Rain sensor AO → A0</li>
+<li>VCC → 5V</li>
+<li>GND → GND</li>
+<li>Servo signal → D9</li>
+<li>Servo supply → suitable 5V</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Rain sensor reading threshold peksha kami zalyas window model band hoto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Servo.h&gt;
+Servo windowServo;
+void setup(){windowServo.attach(9);}
+void loop(){
+ int rain=analogRead(A0);
+ if(rain&lt;500)windowServo.write(0);
+ else windowServo.write(90);
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
