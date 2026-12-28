@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 RFID UID Reader | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 RFID UID Reader: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-rfid-uid-reader-280.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>280. ESP32 RFID UID Reader</h1>
+
+  <p><b>Category:</b> ESP32 Sensors</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>MFRC522</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>SDA/SS → GPIO 5</li>
+<li>SCK → GPIO 18</li>
+<li>MOSI → GPIO 23</li>
+<li>MISO → GPIO 19</li>
+<li>RST → GPIO 22</li>
+<li>3.3V → reader</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>RFID card UID Serial Monitor var display karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+MFRC522 r(5,22);
+void setup(){Serial.begin(115200);SPI.begin(18,19,23,5);r.PCD_Init();}
+void loop(){
+ if(!r.PICC_IsNewCardPresent()||!r.PICC_ReadCardSerial())return;
+ for(byte i=0;i&lt;r.uid.size;i++)Serial.printf(&quot;%02X &quot;,r.uid.uidByte[i]);
+ Serial.println();r.PICC_HaltA();
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

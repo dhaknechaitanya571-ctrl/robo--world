@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Temperature Monitor | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Temperature Monitor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-temperature-monitor-203.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>203. ESP32 Temperature Monitor</h1>
+
+  <p><b>Category:</b> ESP32 Sensors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>LM35 sensor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LM35 OUT → GPIO 34</li>
+<li>VCC → sensor rated supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Analog temperature reading Serial Monitor var display karto. ADC calibration nusar value adjust kara.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>void setup(){Serial.begin(115200);}
+void loop(){
+ float v=analogRead(34)*(3.3/4095.0);
+ float t=v*100;
+ Serial.print(&quot;Temperature C: &quot;);
+ Serial.println(t);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 MQTT LED Subscriber | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 MQTT LED Subscriber: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-mqtt-led-subscriber-290.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>290. ESP32 MQTT LED Subscriber</h1>
+
+  <p><b>Category:</b> ESP32 IoT</p>
+  <p><b>Difficulty:</b> Advanced</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>WiFi</li>
+<li>MQTT broker</li>
+<li>LED</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LED → GPIO 2 through resistor</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>MQTT topic var ON/OFF message receive karun LED control karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+WiFiClient net;PubSubClient m(net);
+void callback(char* topic,byte* p,unsigned int n){
+ if(n&gt;=2&amp;&amp;p[0]==&#39;O&#39;&amp;&amp;p[1]==&#39;N&#39;)digitalWrite(2,HIGH);
+ else digitalWrite(2,LOW);
+}
+void setup(){
+ pinMode(2,OUTPUT);WiFi.begin(&quot;YOUR_WIFI&quot;,&quot;YOUR_PASSWORD&quot;);
+ while(WiFi.status()!=WL_CONNECTED)delay(300);
+ m.setServer(&quot;broker.hivemq.com&quot;,1883);m.setCallback(callback);
+}
+void loop(){
+ if(!m.connected()){
+  if(m.connect(&quot;robo-led-client&quot;))m.subscribe(&quot;roboworld/demo/led&quot;);
+ }
+ m.loop();
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

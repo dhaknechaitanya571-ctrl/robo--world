@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Smart Doorbell WiFi | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Smart Doorbell WiFi: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-smart-doorbell-wifi-259.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>259. ESP32 Smart Doorbell WiFi</h1>
+
+  <p><b>Category:</b> ESP32 IoT</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>Push button</li>
+<li>Buzzer</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Button → GPIO 18 and GND</li>
+<li>Buzzer + → GPIO 25</li>
+<li>Buzzer - → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Button press zalyavar buzzer ring karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int btn=18,bz=25;
+void setup(){pinMode(btn,INPUT_PULLUP);pinMode(bz,OUTPUT);}
+void loop(){
+ if(digitalRead(btn)==LOW){
+  tone(bz,1000,250);delay(300);
+  tone(bz,700,250);delay(300);
+  noTone(bz);
+  while(digitalRead(btn)==LOW)delay(10);
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

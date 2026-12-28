@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 RGB Status Indicator | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 RGB Status Indicator: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-rgb-status-indicator-248.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>248. ESP32 RGB Status Indicator</h1>
+
+  <p><b>Category:</b> ESP32 Electronics</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>RGB LED</li>
+<li>3 resistors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>R → GPIO 25</li>
+<li>G → GPIO 26</li>
+<li>B → GPIO 27</li>
+<li>Common pin as per LED type</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Green, yellow ani red status color sequence display karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int r=25,g=26,b=27;
+void setup(){pinMode(r,OUTPUT);pinMode(g,OUTPUT);pinMode(b,OUTPUT);}
+void loop(){
+ digitalWrite(r,LOW);digitalWrite(g,HIGH);digitalWrite(b,LOW);delay(1000);
+ digitalWrite(r,HIGH);digitalWrite(g,HIGH);digitalWrite(b,LOW);delay(1000);
+ digitalWrite(r,HIGH);digitalWrite(g,LOW);digitalWrite(b,LOW);delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

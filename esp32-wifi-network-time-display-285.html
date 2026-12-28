@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 WiFi Network Time Display | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 WiFi Network Time Display: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-wifi-network-time-display-285.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>285. ESP32 WiFi Network Time Display</h1>
+
+  <p><b>Category:</b> ESP32 IoT</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>OLED optional</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>No external wiring required for Serial version</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>NTP time Serial Monitor var print karto. India time offset 19800 seconds aahe.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;time.h&gt;
+void setup(){
+ Serial.begin(115200);
+ WiFi.begin(&quot;YOUR_WIFI&quot;,&quot;YOUR_PASSWORD&quot;);
+ while(WiFi.status()!=WL_CONNECTED)delay(300);
+ configTime(19800,0,&quot;pool.ntp.org&quot;);
+}
+void loop(){
+ struct tm t;
+ if(getLocalTime(&amp;t))Serial.printf(&quot;%02d:%02d:%02d\n&quot;,t.tm_hour,t.tm_min,t.tm_sec);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

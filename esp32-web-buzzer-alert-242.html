@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Web Buzzer Alert | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Web Buzzer Alert: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-web-buzzer-alert-242.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>242. ESP32 Web Buzzer Alert</h1>
+
+  <p><b>Category:</b> ESP32 IoT</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>Passive buzzer</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Buzzer + → GPIO 25</li>
+<li>Buzzer - → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Web browser button press kelyavar buzzer tone play hoto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+WebServer s(80);
+void setup(){
+ pinMode(25,OUTPUT);WiFi.softAP(&quot;ROBO-BUZZER&quot;,&quot;12345678&quot;);
+ s.on(&quot;/&quot;,[]{s.send(200,&quot;text/html&quot;,&quot;&lt;a href=&#39;/beep&#39;&gt;BEEP&lt;/a&gt;&quot;);});
+ s.on(&quot;/beep&quot;,[]{tone(25,1000,300);s.send(200,&quot;text/plain&quot;,&quot;Beep&quot;);});
+ s.begin();
+}
+void loop(){s.handleClient();}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

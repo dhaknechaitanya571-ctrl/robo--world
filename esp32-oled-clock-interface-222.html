@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 OLED Clock Interface | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 OLED Clock Interface: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-oled-clock-interface-222.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>222. ESP32 OLED Clock Interface</h1>
+
+  <p><b>Category:</b> ESP32 Displays</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>SSD1306 OLED</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>SDA → GPIO 21</li>
+<li>SCL → GPIO 22</li>
+<li>VCC → 3.3V</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>OLED var ESP32 uptime clock display karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+Adafruit_SSD1306 d(128,64,&amp;Wire,-1);
+void setup(){Wire.begin(21,22);d.begin(SSD1306_SWITCHCAPVCC,0x3C);}
+void loop(){
+ d.clearDisplay();d.setTextColor(SSD1306_WHITE);
+ d.setTextSize(2);d.setCursor(0,15);
+ d.print(millis()/1000);d.println(&quot; sec&quot;);
+ d.display();delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Web Button Counter | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Web Button Counter: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-web-button-counter-275.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>275. ESP32 Web Button Counter</h1>
+
+  <p><b>Category:</b> ESP32 IoT</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32 DevKit</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>No external wiring required</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Web interface var counter update karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+WebServer s(80);int n=0;
+void setup(){
+ WiFi.softAP(&quot;ROBO-COUNT&quot;,&quot;12345678&quot;);
+ s.on(&quot;/&quot;,[]{s.send(200,&quot;text/html&quot;,&quot;&lt;h2&gt;Count &quot;+String(n)+&quot;&lt;/h2&gt;&lt;a href=&#39;/plus&#39;&gt;Add&lt;/a&gt;&quot;);});
+ s.on(&quot;/plus&quot;,[]{n++;s.sendHeader(&quot;Location&quot;,&quot;/&quot;);s.send(303);});
+ s.begin();
+}
+void loop(){s.handleClient();}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

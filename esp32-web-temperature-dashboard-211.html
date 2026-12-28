@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Web Temperature Dashboard | ROBO WORLD</title>
+<meta name="description" content="Learn ESP32 Web Temperature Dashboard: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/esp32-web-temperature-dashboard-211.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>211. ESP32 Web Temperature Dashboard</h1>
+
+  <p><b>Category:</b> ESP32 IoT</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP32</li>
+<li>DHT11</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>DHT DATA → GPIO 4</li>
+<li>VCC/GND → rated supply</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Browser page var live temperature ani humidity display hote.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;DHT.h&gt;
+#define DHTPIN 4
+DHT dht(DHTPIN,DHT11);
+WebServer server(80);
+const char* ssid=&quot;YOUR_WIFI&quot;;
+const char* password=&quot;YOUR_PASSWORD&quot;;
+void setup(){
+ Serial.begin(115200);dht.begin();
+ WiFi.begin(ssid,password);
+ while(WiFi.status()!=WL_CONNECTED)delay(300);
+ server.on(&quot;/&quot;,[]{
+  String s=&quot;Temperature: &quot;+String(dht.readTemperature())+&quot; C&quot;;
+  s+=&quot;&lt;br&gt;Humidity: &quot;+String(dht.readHumidity())+&quot; %&quot;;
+  server.send(200,&quot;text/html&quot;,s);
+ });
+ server.begin();
+}
+void loop(){server.handleClient();}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
