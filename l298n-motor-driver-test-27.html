@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L298N Motor Driver Test | ROBO WORLD</title>
+<meta name="description" content="Learn L298N Motor Driver Test: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/l298n-motor-driver-test-27.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>27. L298N Motor Driver Test</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>L298N motor driver</li>
+<li>2 DC motors</li>
+<li>Suitable motor supply</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>ENA -&gt; D5</li>
+<li>IN1 -&gt; D7</li>
+<li>IN2 -&gt; D8</li>
+<li>ENB -&gt; D6</li>
+<li>IN3 -&gt; D9</li>
+<li>IN4 -&gt; D10</li>
+<li>Motor A -&gt; OUT1/OUT2</li>
+<li>Motor B -&gt; OUT3/OUT4</li>
+<li>L298N GND -&gt; Arduino GND</li>
+<li>Motors -&gt; suitable external motor supply</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>L298N driver च्या मदतीने दोन DC motors पुढे, मागे आणि थांबवता येतात. Motor supply voltage आणि current motor नुसार निवडा.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int enA=5,in1=7,in2=8;
+int enB=6,in3=9,in4=10;
+void setup(){
+ pinMode(enA,OUTPUT);pinMode(in1,OUTPUT);pinMode(in2,OUTPUT);
+ pinMode(enB,OUTPUT);pinMode(in3,OUTPUT);pinMode(in4,OUTPUT);
+}
+void loop(){
+ digitalWrite(in1,HIGH);digitalWrite(in2,LOW);
+ digitalWrite(in3,HIGH);digitalWrite(in4,LOW);
+ analogWrite(enA,150);analogWrite(enB,150);
+ delay(2000);
+ digitalWrite(in1,LOW);digitalWrite(in2,LOW);
+ digitalWrite(in3,LOW);digitalWrite(in4,LOW);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Light Controller | ROBO WORLD</title>
+<meta name="description" content="Learn Traffic Light Controller: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/traffic-light-controller-2.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>2. Traffic Light Controller</h1>
+
+  <p><b>Category:</b> Basic Arduino</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Red LED</li>
+<li>Yellow LED</li>
+<li>Green LED</li>
+<li>3 x 220 ohm resistors</li>
+<li>Breadboard</li>
+<li>Jumper wires</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Red LED anode -&gt; 220 ohm resistor -&gt; D8</li>
+<li>Yellow LED anode -&gt; 220 ohm resistor -&gt; D9</li>
+<li>Green LED anode -&gt; 220 ohm resistor -&gt; D10</li>
+<li>All LED cathodes -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>हा प्रोजेक्ट ट्रॅफिक सिग्नलप्रमाणे काम करतो. आधी लाल, नंतर हिरवा आणि शेवटी पिवळा LED चालू होतो.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>// Traffic Light Controller
+int red = 8;
+int yellow = 9;
+int green = 10;
+
+void setup() {
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(red, HIGH);
+  delay(5000);
+  digitalWrite(red, LOW);
+
+  digitalWrite(green, HIGH);
+  delay(5000);
+  digitalWrite(green, LOW);
+
+  digitalWrite(yellow, HIGH);
+  delay(2000);
+  digitalWrite(yellow, LOW);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

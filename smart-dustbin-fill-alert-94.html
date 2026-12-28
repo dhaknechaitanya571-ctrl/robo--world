@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Dustbin Fill Alert | ROBO WORLD</title>
+<meta name="description" content="Learn Smart Dustbin Fill Alert: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/smart-dustbin-fill-alert-94.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>94. Smart Dustbin Fill Alert</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04</li>
+<li>Buzzer</li>
+<li>LED</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>TRIG → D9</li>
+<li>ECHO → D10</li>
+<li>Buzzer + → D6</li>
+<li>LED → D7 through resistor</li>
+<li>VCC → 5V</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Dustbin madhil kachryapasun sensor paryant distance kami zalyas alert deto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int trig=9,echo=10,bz=6,led=7;
+void setup(){pinMode(trig,OUTPUT);pinMode(echo,INPUT);pinMode(bz,OUTPUT);pinMode(led,OUTPUT);}
+void loop(){
+ digitalWrite(trig,LOW);delayMicroseconds(2);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ float d=t*0.0343/2;
+ bool full=(t&gt;0 &amp;&amp; d&lt;10);
+ digitalWrite(led,full);digitalWrite(bz,full);
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

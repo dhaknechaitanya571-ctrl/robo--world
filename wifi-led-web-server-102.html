@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi LED Web Server | ROBO WORLD</title>
+<meta name="description" content="Learn WiFi LED Web Server: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/wifi-led-web-server-102.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>102. WiFi LED Web Server</h1>
+
+  <p><b>Category:</b> IoT</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>ESP8266 NodeMCU</li>
+<li>LED</li>
+<li>220 ohm resistor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LED anode → D2 through resistor</li>
+<li>LED cathode → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>ESP8266 local WiFi web server tayar karto. Browser madhun LED on/off karta yete.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;ESP8266WiFi.h&gt;
+#include &lt;ESP8266WebServer.h&gt;
+const char* ssid=&quot;YOUR_WIFI_NAME&quot;;
+const char* password=&quot;YOUR_WIFI_PASSWORD&quot;;
+ESP8266WebServer server(80);
+void page(){
+ String html=&quot;&lt;h1&gt;LED Control&lt;/h1&gt;&lt;a href=&#39;/on&#39;&gt;ON&lt;/a&gt;&lt;br&gt;&lt;a href=&#39;/off&#39;&gt;OFF&lt;/a&gt;&quot;;
+ server.send(200,&quot;text/html&quot;,html);
+}
+void setup(){
+ pinMode(D2,OUTPUT);
+ WiFi.begin(ssid,password);
+ while(WiFi.status()!=WL_CONNECTED)delay(500);
+ server.on(&quot;/&quot;,page);
+ server.on(&quot;/on&quot;,[]{digitalWrite(D2,HIGH);page();});
+ server.on(&quot;/off&quot;,[]{digitalWrite(D2,LOW);page();});
+ server.begin();
+ Serial.begin(115200);Serial.println(WiFi.localIP());
+}
+void loop(){server.handleClient();}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Sensor Line Detection Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Two Sensor Line Detection Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/two-sensor-line-detection-demo-48.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>48. Two Sensor Line Detection Demo</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>2 IR line sensor modules</li>
+<li>2 LEDs</li>
+<li>2 x 220 ohm resistors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Left sensor OUT -&gt; D2</li>
+<li>Right sensor OUT -&gt; D3</li>
+<li>Both sensors VCC -&gt; 5V</li>
+<li>Both sensors GND -&gt; GND</li>
+<li>Left LED -&gt; resistor -&gt; D8</li>
+<li>Right LED -&gt; resistor -&gt; D9</li>
+<li>LED cathodes -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>दोन्ही IR sensors जमिनीवरील काळी किंवा पांढरी पृष्ठभाग स्थिती ओळखतात. LEDs sensor output दाखवतात. Sensor module ची polarity तपासा.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int leftSensor=2,rightSensor=3;
+int leftLED=8,rightLED=9;
+void setup(){
+ pinMode(leftSensor,INPUT);
+ pinMode(rightSensor,INPUT);
+ pinMode(leftLED,OUTPUT);
+ pinMode(rightLED,OUTPUT);
+}
+void loop(){
+ digitalWrite(leftLED,digitalRead(leftSensor)==LOW);
+ digitalWrite(rightLED,digitalRead(rightSensor)==LOW);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

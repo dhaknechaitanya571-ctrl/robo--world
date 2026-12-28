@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Intensity Monitor | ROBO WORLD</title>
+<meta name="description" content="Learn Light Intensity Monitor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/light-intensity-monitor-43.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>43. Light Intensity Monitor</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>LDR</li>
+<li>10K resistor</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>LDR one leg -&gt; 5V</li>
+<li>LDR other leg -&gt; A0</li>
+<li>10K resistor -&gt; A0 to GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>LDR च्या analog reading वरून प्रकाशाची तीव्रता Serial Monitor वर दाखवली जाते.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int ldr=A0;
+void setup(){Serial.begin(9600);}
+void loop(){
+ int light=analogRead(ldr);
+ Serial.print(&quot;Light value: &quot;);
+ Serial.println(light);
+ delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

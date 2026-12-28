@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Dustbin | ROBO WORLD</title>
+<meta name="description" content="Learn Smart Dustbin: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/smart-dustbin-8.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>8. Smart Dustbin</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04 ultrasonic sensor</li>
+<li>SG90 servo motor</li>
+<li>Jumper wires</li>
+<li>Dustbin model</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-SR04 VCC -&gt; 5V</li>
+<li>HC-SR04 GND -&gt; GND</li>
+<li>HC-SR04 TRIG -&gt; D7</li>
+<li>HC-SR04 ECHO -&gt; D6</li>
+<li>Servo signal -&gt; D9</li>
+<li>Servo VCC -&gt; suitable 5V supply</li>
+<li>Servo GND -&gt; GND (Arduino GND common)</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>समोर हात आल्यावर ultrasonic sensor अंतर मोजतो. अंतर 15 cm पेक्षा कमी असल्यास servo झाकण उघडतो. काही वेळाने झाकण बंद होते.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>// Smart Dustbin
+#include &lt;Servo.h&gt;
+
+Servo lidServo;
+
+const int trigPin = 7;
+const int echoPin = 6;
+
+long duration;
+int distance;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  lidServo.attach(9);
+  lidServo.write(0);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH, 30000);
+
+  if (duration == 0) {
+    distance = 999;
+  } else {
+    distance = duration * 0.0343 / 2;
+  }
+
+  Serial.println(distance);
+
+  if (distance &gt; 0 &amp;&amp; distance &lt; 15) {
+    lidServo.write(90);
+    delay(3000);
+  } else {
+    lidServo.write(0);
+  }
+
+  delay(200);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

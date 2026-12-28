@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrasonic Parking Assistant | ROBO WORLD</title>
+<meta name="description" content="Learn Ultrasonic Parking Assistant: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/ultrasonic-parking-assistant-28.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>28. Ultrasonic Parking Assistant</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04</li>
+<li>Buzzer</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-SR04 VCC -&gt; 5V</li>
+<li>GND -&gt; GND</li>
+<li>TRIG -&gt; D9</li>
+<li>ECHO -&gt; D10</li>
+<li>Buzzer + -&gt; D8</li>
+<li>Buzzer - -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>वस्तू जवळ आल्यावर buzzer चा आवाज वेगाने होतो.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int trig=9,echo=10,buzzer=8;
+void setup(){
+ pinMode(trig,OUTPUT);pinMode(echo,INPUT);
+ pinMode(buzzer,OUTPUT);
+}
+void loop(){
+ digitalWrite(trig,LOW);delayMicroseconds(2);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);
+ digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ float d=t*0.0343/2;
+ if(t&gt;0 &amp;&amp; d&lt;10)tone(buzzer,2000);
+ else if(t&gt;0 &amp;&amp; d&lt;30)tone(buzzer,1000);
+ else noTone(buzzer);
+ delay(100);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

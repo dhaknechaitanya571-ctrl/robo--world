@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IR Remote LED Control | ROBO WORLD</title>
+<meta name="description" content="Learn IR Remote LED Control: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/ir-remote-led-control-40.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>40. IR Remote LED Control</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>IR receiver module</li>
+<li>IR remote</li>
+<li>LED</li>
+<li>220 ohm resistor</li>
+<li>IRremote library</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>IR receiver OUT -&gt; D2</li>
+<li>VCC -&gt; 5V</li>
+<li>GND -&gt; GND</li>
+<li>LED anode -&gt; resistor -&gt; D8</li>
+<li>LED cathode -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>IR remote मधून आलेला signal वाचून LED चालू किंवा बंद करतो. IRremote library च्या version नुसार code API बदलू शकते.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;IRremote.hpp&gt;
+int led=8;
+void setup(){
+ pinMode(led,OUTPUT);
+ IrReceiver.begin(2,ENABLE_LED_FEEDBACK);
+}
+void loop(){
+ if(IrReceiver.decode()){
+  uint32_t key=IrReceiver.decodedIRData.command;
+  if(key==0x45)digitalWrite(led,HIGH);
+  if(key==0x46)digitalWrite(led,LOW);
+  IrReceiver.resume();
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

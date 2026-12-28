@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS Location Reader | ROBO WORLD</title>
+<meta name="description" content="Learn GPS Location Reader: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/gps-location-reader-99.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>99. GPS Location Reader</h1>
+
+  <p><b>Category:</b> GPS</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>NEO-6M GPS module</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>GPS TX → Arduino D4</li>
+<li>GPS RX → Arduino D3 through suitable level shifting if required</li>
+<li>VCC → module rated supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>GPS module kadun serial NMEA data read karto. Coordinates decode karanyasathi TinyGPSPlus library vapra.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;SoftwareSerial.h&gt;
+#include &lt;TinyGPSPlus.h&gt;
+SoftwareSerial gpsSerial(4,3);
+TinyGPSPlus gps;
+void setup(){Serial.begin(9600);gpsSerial.begin(9600);}
+void loop(){
+ while(gpsSerial.available()){
+  gps.encode(gpsSerial.read());
+ }
+ if(gps.location.isUpdated()){
+  Serial.print(&quot;Latitude: &quot;);Serial.println(gps.location.lat(),6);
+  Serial.print(&quot;Longitude: &quot;);Serial.println(gps.location.lng(),6);
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrasonic Distance Meter | ROBO WORLD</title>
+<meta name="description" content="Learn Ultrasonic Distance Meter: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/ultrasonic-distance-meter-4.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>4. Ultrasonic Distance Meter</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04 ultrasonic sensor</li>
+<li>Jumper wires</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-SR04 VCC -&gt; Arduino 5V</li>
+<li>HC-SR04 GND -&gt; Arduino GND</li>
+<li>HC-SR04 TRIG -&gt; D9</li>
+<li>HC-SR04 ECHO -&gt; D10</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Ultrasonic sensor आवाजाची लहर पाठवतो. ती वस्तूवरून परत येण्यास लागणाऱ्या वेळेवरून अंतर मोजले जाते. अंतर Serial Monitor मध्ये दिसते.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>// Ultrasonic Distance Meter
+const int trigPin = 9;
+const int echoPin = 10;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH, 30000);
+
+  if (duration == 0) {
+    Serial.println(&quot;No object detected&quot;);
+  } else {
+    float distance = duration * 0.0343 / 2;
+    Serial.print(&quot;Distance: &quot;);
+    Serial.print(distance);
+    Serial.println(&quot; cm&quot;);
+  }
+
+  delay(500);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

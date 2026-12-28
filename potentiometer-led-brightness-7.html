@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potentiometer LED Brightness | ROBO WORLD</title>
+<meta name="description" content="Learn Potentiometer LED Brightness: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/potentiometer-led-brightness-7.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>7. Potentiometer LED Brightness</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>10K potentiometer</li>
+<li>LED</li>
+<li>220 ohm resistor</li>
+<li>Jumper wires</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Potentiometer first pin -&gt; 5V</li>
+<li>Potentiometer middle pin -&gt; A0</li>
+<li>Potentiometer third pin -&gt; GND</li>
+<li>LED anode -&gt; 220 ohm resistor -&gt; D9</li>
+<li>LED cathode -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Potentiometer फिरवल्यावर A0 वरील analog value बदलते. Arduino त्या value चे PWM मध्ये रूपांतर करून LED चा उजेड नियंत्रित करतो.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>// Potentiometer LED Brightness
+int potPin = A0;
+int ledPin = 9;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(potPin);
+  int brightness = map(value, 0, 1023, 0, 255);
+
+  analogWrite(ledPin, brightness);
+  delay(10);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

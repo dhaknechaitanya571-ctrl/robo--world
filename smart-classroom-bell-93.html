@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Classroom Bell | ROBO WORLD</title>
+<meta name="description" content="Learn Smart Classroom Bell: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/smart-classroom-bell-93.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>93. Smart Classroom Bell</h1>
+
+  <p><b>Category:</b> Automation</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Push button</li>
+<li>Buzzer</li>
+<li>LED</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Button → D2 and GND</li>
+<li>Buzzer + → D8</li>
+<li>LED → D6 through 220 ohm resistor</li>
+<li>All GND common</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Button dabalyavar buzzer ani LED bell signal detat.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int btn=2,bz=8,led=6;
+void setup(){pinMode(btn,INPUT_PULLUP);pinMode(bz,OUTPUT);pinMode(led,OUTPUT);}
+void loop(){
+ if(digitalRead(btn)==LOW){
+  tone(bz,1000);digitalWrite(led,HIGH);delay(500);
+  noTone(bz);digitalWrite(led,LOW);
+  while(digitalRead(btn)==LOW){}
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

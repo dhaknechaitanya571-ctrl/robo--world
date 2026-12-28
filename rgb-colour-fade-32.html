@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB Colour Fade | ROBO WORLD</title>
+<meta name="description" content="Learn RGB Colour Fade: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/rgb-colour-fade-32.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>32. RGB Colour Fade</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Common cathode RGB LED</li>
+<li>3 x 220 ohm resistors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Common cathode -&gt; GND</li>
+<li>Red -&gt; resistor -&gt; D9</li>
+<li>Green -&gt; resistor -&gt; D10</li>
+<li>Blue -&gt; resistor -&gt; D11</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>RGB LED च्या तीन रंगांची brightness हळूहळू बदलते.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int pins[]={9,10,11};
+void setup(){for(int i=0;i&lt;3;i++)pinMode(pins[i],OUTPUT);}
+void loop(){
+ for(int v=0;v&lt;=255;v++){
+  analogWrite(9,v);
+  analogWrite(10,255-v);
+  analogWrite(11,128);
+  delay(10);
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

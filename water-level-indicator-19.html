@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Level Indicator | ROBO WORLD</title>
+<meta name="description" content="Learn Water Level Indicator: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/water-level-indicator-19.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>19. Water Level Indicator</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Water level sensor</li>
+<li>3 LEDs</li>
+<li>3 x 220 ohm resistors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Sensor S -&gt; A0</li>
+<li>Sensor + -&gt; 5V</li>
+<li>Sensor - -&gt; GND</li>
+<li>LEDs through resistors -&gt; D5,D6,D7</li>
+<li>LED cathodes -&gt; GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>पाण्याची पातळी वाढल्यावर sensor reading बदलते. Reading नुसार LEDs दाखवतात.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>int sensor=A0;
+int leds[]={5,6,7};
+void setup(){
+ for(int i=0;i&lt;3;i++)pinMode(leds[i],OUTPUT);
+ Serial.begin(9600);
+}
+void loop(){
+ int v=analogRead(sensor);
+ for(int i=0;i&lt;3;i++)digitalWrite(leds[i],LOW);
+ if(v&gt;200)digitalWrite(leds[0],HIGH);
+ if(v&gt;400)digitalWrite(leds[1],HIGH);
+ if(v&gt;600)digitalWrite(leds[2],HIGH);
+ Serial.println(v);
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

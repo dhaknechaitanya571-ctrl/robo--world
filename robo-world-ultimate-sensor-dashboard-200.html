@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBO WORLD Ultimate Sensor Dashboard | ROBO WORLD</title>
+<meta name="description" content="Learn ROBO WORLD Ultimate Sensor Dashboard: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/robo-world-ultimate-sensor-dashboard-200.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>200. ROBO WORLD Ultimate Sensor Dashboard</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-SR04</li>
+<li>DHT11</li>
+<li>LDR</li>
+<li>PIR sensor</li>
+<li>Buzzer</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-SR04 TRIG → D11</li>
+<li>ECHO → D12</li>
+<li>DHT DATA → D3</li>
+<li>LDR divider → A0</li>
+<li>PIR OUT → D2</li>
+<li>Buzzer + → D8</li>
+<li>Common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Distance, temperature, humidity, light ani motion readings ekatra Serial Monitor var show karto. Distance kami asel tar buzzer alert deto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;DHT.h&gt;
+#define DHTPIN 3
+#define DHTTYPE DHT11
+DHT dht(DHTPIN,DHTTYPE);
+const int trig=11,echo=12,pir=2,bz=8;
+void setup(){
+ Serial.begin(9600);dht.begin();
+ pinMode(trig,OUTPUT);pinMode(echo,INPUT);
+ pinMode(pir,INPUT);pinMode(bz,OUTPUT);
+}
+void loop(){
+ digitalWrite(trig,LOW);delayMicroseconds(2);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ float d=t? t*0.0343/2:-1;
+ float temp=dht.readTemperature(),hum=dht.readHumidity();
+ int light=analogRead(A0),motion=digitalRead(pir);
+ Serial.print(&quot;Distance: &quot;);Serial.print(d);
+ Serial.print(&quot; cm | Temp: &quot;);Serial.print(temp);
+ Serial.print(&quot; C | Humidity: &quot;);Serial.print(hum);
+ Serial.print(&quot; | Light: &quot;);Serial.print(light);
+ Serial.print(&quot; | Motion: &quot;);Serial.println(motion);
+ if(t&gt;0&amp;&amp;d&lt;15)tone(bz,1000);else noTone(bz);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
