@@ -508,7 +508,7 @@ function renderProjects(searchText = "") {
    <h3>${project.id}. ${project.name}</h3>
    <p><b>Category:</b> ${project.category}</p>
    <p><b>Difficulty:</b> ${project.level}</p>
-   <button type="button" onclick="showProject(${project.id})">
+  <button type="button" onclick="window.location.href='project.html?id=${project.id}'">
     ${translations[currentLanguage].view}
    </button>
   `;
@@ -6081,7 +6081,7 @@ const roboWorldExtraProjects = [
 roboWorldExtraProjects.forEach(function(item) {
   const [id, name, category, type, components, wiring, working] = item;
 
-  const isESP32 = category === "ESP32";
+  const isESP32 = category.startsWith("ESP32");
   const pin = {};
 
   if (type === "led") pin.led = isESP32 ? 2 : 13;
