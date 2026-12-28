@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Dual Ultrasonic Monitor | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Dual Ultrasonic Monitor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-dual-ultrasonic-monitor-197.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>197. Arduino Dual Ultrasonic Monitor</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>2 HC-SR04 sensors</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Front TRIG → D11</li>
+<li>Front ECHO → D12</li>
+<li>Rear TRIG → A2</li>
+<li>Rear ECHO → A3</li>
+<li>VCC → 5V</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Don ultrasonic sensors alternate trigger karun front ani rear distance Serial Monitor var dakhavtat.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int ft=11,fe=12,rt=A2,re=A3;
+long readSensor(int trig,int echo){
+ digitalWrite(trig,LOW);delayMicroseconds(3);
+ digitalWrite(trig,HIGH);delayMicroseconds(10);digitalWrite(trig,LOW);
+ long t=pulseIn(echo,HIGH,30000);
+ return t? t*0.0343/2:-1;
+}
+void setup(){
+ pinMode(ft,OUTPUT);pinMode(fe,INPUT);
+ pinMode(rt,OUTPUT);pinMode(re,INPUT);
+ Serial.begin(9600);
+}
+void loop(){
+ Serial.print(&quot;Front: &quot;);Serial.print(readSensor(ft,fe));
+ Serial.print(&quot; cm Rear: &quot;);Serial.println(readSensor(rt,re));
+ delay(100);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

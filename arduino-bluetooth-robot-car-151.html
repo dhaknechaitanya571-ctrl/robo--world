@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Bluetooth Robot Car | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Bluetooth Robot Car: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-bluetooth-robot-car-151.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>151. Arduino Bluetooth Robot Car</h1>
+
+  <p><b>Category:</b> Robotics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-05</li>
+<li>L298N</li>
+<li>2 DC motors</li>
+<li>Chassis</li>
+<li>Battery pack</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-05 TXD → D2</li>
+<li>Arduino D3 → HC-05 RXD through voltage divider</li>
+<li>L298N ENA → D5</li>
+<li>IN1 → D7</li>
+<li>IN2 → D8</li>
+<li>ENB → D6</li>
+<li>IN3 → D9</li>
+<li>IN4 → D10</li>
+<li>Motors → L298N outputs</li>
+<li>Common GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Bluetooth serial commands F, B, L, R, S nusar robot car control hote.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial bt(2,3);
+const int enA=5,a1=7,a2=8,enB=6,b1=9,b2=10;
+void setup(){
+ bt.begin(9600);
+ pinMode(enA,OUTPUT);pinMode(enB,OUTPUT);
+ pinMode(a1,OUTPUT);pinMode(a2,OUTPUT);
+ pinMode(b1,OUTPUT);pinMode(b2,OUTPUT);
+}
+void stopCar(){analogWrite(enA,0);analogWrite(enB,0);}
+void loop(){
+ if(!bt.available())return;
+ char c=bt.read();
+ if(c==&#39;F&#39;){
+  digitalWrite(a1,HIGH);digitalWrite(a2,LOW);
+  digitalWrite(b1,HIGH);digitalWrite(b2,LOW);
+  analogWrite(enA,120);analogWrite(enB,120);
+ }else if(c==&#39;B&#39;){
+  digitalWrite(a1,LOW);digitalWrite(a2,HIGH);
+  digitalWrite(b1,LOW);digitalWrite(b2,HIGH);
+  analogWrite(enA,120);analogWrite(enB,120);
+ }else if(c==&#39;L&#39;){
+  digitalWrite(a1,LOW);digitalWrite(a2,HIGH);
+  digitalWrite(b1,HIGH);digitalWrite(b2,LOW);
+  analogWrite(enA,120);analogWrite(enB,120);
+ }else if(c==&#39;R&#39;){
+  digitalWrite(a1,HIGH);digitalWrite(a2,LOW);
+  digitalWrite(b1,LOW);digitalWrite(b2,HIGH);
+  analogWrite(enA,120);analogWrite(enB,120);
+ }else if(c==&#39;S&#39;)stopCar();
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

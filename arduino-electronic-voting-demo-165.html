@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Electronic Voting Demo | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Electronic Voting Demo: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-electronic-voting-demo-165.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>165. Arduino Electronic Voting Demo</h1>
+
+  <p><b>Category:</b> Games</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>3 push buttons</li>
+<li>16x2 LCD I2C</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Buttons → D2,D3,D4 and GND</li>
+<li>LCD SDA → A4</li>
+<li>LCD SCL → A5</li>
+<li>VCC/GND common</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Three buttons demo counters vadhavtat ani LCD var votes show hotat. Ha educational simulation aahe, official voting system nahi.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27,16,2);
+const int b[]={2,3,4};
+int votes[]={0,0,0},last[]={HIGH,HIGH,HIGH};
+void setup(){
+ for(int i=0;i&lt;3;i++)pinMode(b[i],INPUT_PULLUP);
+ lcd.init();lcd.backlight();
+}
+void loop(){
+ for(int i=0;i&lt;3;i++){
+  int n=digitalRead(b[i]);
+  if(last[i]==HIGH&amp;&amp;n==LOW)votes[i]++;
+  last[i]=n;
+ }
+ lcd.setCursor(0,0);lcd.print(&quot;A:&quot;);lcd.print(votes[0]);
+ lcd.print(&quot; B:&quot;);lcd.print(votes[1]);
+ lcd.setCursor(0,1);lcd.print(&quot;C:&quot;);lcd.print(votes[2]);
+ delay(100);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

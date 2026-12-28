@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Bluetooth Text Display | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Bluetooth Text Display: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-bluetooth-text-display-291.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>291. Arduino Bluetooth Text Display</h1>
+
+  <p><b>Category:</b> Arduino IoT</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>HC-05</li>
+<li>16x2 LCD I2C</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>HC-05 TXD → D2</li>
+<li>Arduino D3 → HC-05 RXD through divider</li>
+<li>LCD SDA → A4</li>
+<li>LCD SCL → A5</li>
+<li>VCC/GND as rated</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Bluetooth serial text LCD var display karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;SoftwareSerial.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+SoftwareSerial bt(2,3);
+LiquidCrystal_I2C lcd(0x27,16,2);
+void setup(){bt.begin(9600);lcd.init();lcd.backlight();}
+void loop(){
+ if(bt.available()){
+  String msg=bt.readStringUntil(&#39;\n&#39;);
+  lcd.clear();lcd.setCursor(0,0);lcd.print(msg.substring(0,16));
+ }
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

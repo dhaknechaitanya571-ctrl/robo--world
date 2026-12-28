@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Electronic Quiz Buzzer | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Electronic Quiz Buzzer: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-electronic-quiz-buzzer-123.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>123. Arduino Electronic Quiz Buzzer</h1>
+
+  <p><b>Category:</b> Games</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>2 push buttons</li>
+<li>2 LEDs</li>
+<li>Buzzer</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Buttons → D2,D3 and GND</li>
+<li>LEDs → D5,D6 through resistors</li>
+<li>Buzzer + → D8</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Jo button pahile press karto tyacha LED on hoto ani buzzer beep karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int b1=2,b2=3,l1=5,l2=6,bz=8;
+void setup(){
+ pinMode(b1,INPUT_PULLUP);pinMode(b2,INPUT_PULLUP);
+ pinMode(l1,OUTPUT);pinMode(l2,OUTPUT);
+ pinMode(bz,OUTPUT);
+}
+void loop(){
+ if(digitalRead(b1)==LOW){digitalWrite(l1,HIGH);tone(bz,900,300);while(1){}}
+ if(digitalRead(b2)==LOW){digitalWrite(l2,HIGH);tone(bz,700,300);while(1){}}
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

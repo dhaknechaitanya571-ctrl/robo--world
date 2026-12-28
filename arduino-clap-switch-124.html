@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Clap Switch | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Clap Switch: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-clap-switch-124.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>124. Arduino Clap Switch</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Beginner</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Sound sensor digital output</li>
+<li>LED</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Sound sensor DO → D2</li>
+<li>VCC → 5V</li>
+<li>GND → GND</li>
+<li>LED → D6 through resistor</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Sound sensor clap detect kelyavar LED toggle karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const int soundPin=2,led=6;
+int last=HIGH;
+bool state=false;
+unsigned long lastTime=0;
+void setup(){pinMode(soundPin,INPUT);pinMode(led,OUTPUT);}
+void loop(){
+ int v=digitalRead(soundPin);
+ if(v==LOW &amp;&amp; last==HIGH &amp;&amp; millis()-lastTime&gt;300){
+  state=!state;digitalWrite(led,state);lastTime=millis();
+ }
+ last=v;
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

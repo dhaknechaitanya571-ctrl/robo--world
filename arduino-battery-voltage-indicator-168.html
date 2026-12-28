@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Battery Voltage Indicator | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Battery Voltage Indicator: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-battery-voltage-indicator-168.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>168. Arduino Battery Voltage Indicator</h1>
+
+  <p><b>Category:</b> Electronics</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Resistor divider</li>
+<li>Low-voltage battery source</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Battery positive → divider → A0</li>
+<li>Battery negative → GND</li>
+<li>A0 divider midpoint</li>
+<li>A0 voltage must remain below 5V</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Low-voltage battery divider output read karun voltage Serial Monitor var show karto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>const float R1=30000.0,R2=7500.0;
+void setup(){Serial.begin(9600);}
+void loop(){
+ float v=analogRead(A0)*(5.0/1023.0);
+ float battery=v*(R1+R2)/R2;
+ Serial.print(&quot;Voltage: &quot;);Serial.println(battery);
+ delay(1000);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Digital Dice LCD | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Digital Dice LCD: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-digital-dice-lcd-156.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>156. Arduino Digital Dice LCD</h1>
+
+  <p><b>Category:</b> Games</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>Push button</li>
+<li>16x2 LCD I2C</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>Button → D2 and GND</li>
+<li>LCD SDA → A4</li>
+<li>LCD SCL → A5</li>
+<li>LCD VCC → 5V</li>
+<li>LCD GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Button press kelyavar 1 te 6 random number LCD var display hoto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27,16,2);
+const int btn=2;
+int last=HIGH;
+void setup(){
+ pinMode(btn,INPUT_PULLUP);
+ lcd.init();lcd.backlight();
+ randomSeed(analogRead(A0));
+ lcd.print(&quot;Digital Dice&quot;);
+}
+void loop(){
+ int now=digitalRead(btn);
+ if(last==HIGH&amp;&amp;now==LOW){
+  lcd.clear();lcd.print(&quot;Dice: &quot;);
+  lcd.print(random(1,7));delay(250);
+ }
+ last=now;
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

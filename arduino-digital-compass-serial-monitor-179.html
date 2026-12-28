@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arduino Digital Compass Serial Monitor | ROBO WORLD</title>
+<meta name="description" content="Learn Arduino Digital Compass Serial Monitor: components, wiring, working mechanism and project code.">
+<link rel="canonical" href="https://dhaknechaitanya571-ctrl.github.io/robo--world/projects/arduino-digital-compass-serial-monitor-179.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><a href="../index.html">ROBO WORLD</a></h2>
+  <a href="../index.html">Home</a>
+</header>
+
+<main class="section">
+  <p><a href="../index.html#projects">All Projects</a></p>
+
+  <h1>179. Arduino Digital Compass Serial Monitor</h1>
+
+  <p><b>Category:</b> Sensors</p>
+  <p><b>Difficulty:</b> Intermediate</p>
+
+  <h2>Required Components</h2>
+  <ul><li>Arduino UNO</li>
+<li>QMC5883L or HMC5883L module</li></ul>
+
+  <h2>Wiring Connections</h2>
+  <ol><li>SDA → A4</li>
+<li>SCL → A5</li>
+<li>Power → module rated supply</li>
+<li>GND → GND</li></ol>
+
+  <h2>Working Mechanism</h2>
+  <p>Compass module I2C sensor values serial monitor var read karto. Chip address ani register map module nusar vegla asu shakto.</p>
+
+  <h2>Complete Project Code</h2>
+  <pre><code>#include &lt;Wire.h&gt;
+void setup(){Wire.begin();Serial.begin(9600);}
+void loop(){
+ Wire.beginTransmission(0x0D);
+ Wire.write(0x00);
+ Wire.endTransmission();
+ Wire.requestFrom(0x0D,6);
+ if(Wire.available()==6){
+  int x=(int16_t)(Wire.read()|(Wire.read()&lt;&lt;8));
+  int y=(int16_t)(Wire.read()|(Wire.read()&lt;&lt;8));
+  int z=(int16_t)(Wire.read()|(Wire.read()&lt;&lt;8));
+  Serial.print(x);Serial.print(&quot;,&quot;);
+  Serial.print(y);Serial.print(&quot;,&quot;);
+  Serial.println(z);
+ }
+ delay(300);
+}</code></pre>
+
+  <p><a href="../index.html#projects">Back to All Projects</a></p>
+</main>
+
+<footer>
+  <p>ROBO WORLD - Learn Robotics and Electronics</p>
+  <a href="../about.html">About</a> |
+  <a href="../contact.html">Contact</a> |
+  <a href="../privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
