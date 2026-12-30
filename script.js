@@ -501,6 +501,12 @@ function renderProjects(searchText = "") {
  }
 
  filtered.forEach(project => {
+  const projectSlug = String(project.name)
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "") || "project";
   const card = document.createElement("div");
   card.className = "project-card";
 
@@ -508,9 +514,9 @@ function renderProjects(searchText = "") {
    <h3>${project.id}. ${project.name}</h3>
    <p><b>Category:</b> ${project.category}</p>
    <p><b>Difficulty:</b> ${project.level}</p>
-  <button type="button" onclick="window.location.href='project.html?id=${project.id}'">
-    ${translations[currentLanguage].view}
-   </button>
+<button type="button" onclick="showProject(${project.id})">
+  ${translations[currentLanguage].view}
+</button>
   `;
 
   list.appendChild(card);
@@ -633,20 +639,6 @@ function updateLanguage() {
 // =====================================================
 
 document.addEventListener("DOMContentLoaded", function() {
- // SENSOR LIBRARY SEARCH
-const sensorSearch = document.getElementById("sensorSearch");
-
-if (sensorSearch) {
-  sensorSearch.addEventListener("input", function () {
-    const searchText = this.value.toLowerCase();
-    const sensorCards = document.querySelectorAll("#sensorList .card");
-
-    sensorCards.forEach(card => {
-      const text = card.textContent.toLowerCase();
-      card.style.display = text.includes(searchText) ? "" : "none";
-    });
-  });
-}
  renderProjects();
  addLanguageSelector();
 
@@ -6194,3 +6186,15 @@ function showProject(id) {
 
   modal.style.display = "block";
 }
+// ROBO WORLD Loading Screen
+window.addEventListener("load", function () {
+  const loader = document.getElementById("roboLoader");
+
+  if (loader) {
+    loader.classList.add("hide");
+
+    setTimeout(function () {
+      loader.style.display = "none";
+    }, 500);
+  }
+});
