@@ -97,13 +97,27 @@
   line-height:1.9;
   font-size:16px;
 }
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
 </style>
 </head>
 
 <body>
 
 <header class="topbar">
-  <a class="logo" href="#home">ROBO<span>WORLD</span></a>
+<a class="logo" href="#home">
+  <img src="images/robo-world-logo.png" alt="ROBO WORLD Logo">
+</a>
   <button class="menu-toggle" id="menuToggle">☰</button>
   <nav id="navigation">
     <a href="#home">Home</a>
