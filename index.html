@@ -109,11 +109,57 @@
   object-fit: contain;
   display: block;
 }
+#roboLoader {
+  position: fixed;
+  inset: 0;
+  background: #07111f;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  transition: opacity 0.5s ease;
+}
+
+#roboLoader img {
+  width: 220px;
+  max-width: 75%;
+  object-fit: contain;
+}
+
+.loader-spinner {
+  width: 45px;
+  height: 45px;
+  border: 4px solid #173047;
+  border-top: 4px solid #00d9ff;
+  border-radius: 50%;
+  animation: roboSpin 1s linear infinite;
+}
+
+#roboLoader p {
+  color: #00d9ff;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+@keyframes roboSpin {
+  to { transform: rotate(360deg); }
+}
+
+#roboLoader.hide {
+  opacity: 0;
+  pointer-events: none;
+}
 </style>
 </head>
 
 <body>
-
+<div id="roboLoader">
+  <img src="robo-world-logo.png" alt="ROBO WORLD">
+  <div class="loader-spinner"></div>
+  <p>LOADING ROBO WORLD...</p>
+</div>
 <header class="topbar">
 <a class="logo" href="#home">
 <img src="robo-world-logo.png" alt="ROBO WORLD Logo">
