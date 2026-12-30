@@ -633,6 +633,20 @@ function updateLanguage() {
 // =====================================================
 
 document.addEventListener("DOMContentLoaded", function() {
+ // SENSOR LIBRARY SEARCH
+const sensorSearch = document.getElementById("sensorSearch");
+
+if (sensorSearch) {
+  sensorSearch.addEventListener("input", function () {
+    const searchText = this.value.toLowerCase();
+    const sensorCards = document.querySelectorAll("#sensorList .card");
+
+    sensorCards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(searchText) ? "" : "none";
+    });
+  });
+}
  renderProjects();
  addLanguageSelector();
 
