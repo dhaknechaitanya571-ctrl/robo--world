@@ -360,11 +360,15 @@
         <label>Wiring Diagram / Project Images (Optional)</label>
         <input type="file" id="projectImages"
           accept="image/*" multiple>
+          <label>🔌 Wiring Details (Optional)</label>
+<textarea id="projectWiring"
+  placeholder="Enter wiring connections..."
+  rows="5"></textarea>
 
-        <label>Arduino Code (Optional)</label>
-        <textarea id="arduinoCode"
-          placeholder="Paste your Arduino code..."
-          rows="6"></textarea>
+        <label>💻 Arduino / ESP32 Code (Optional)</label>
+<textarea id="arduinoCode"
+  placeholder="Paste your complete Arduino / ESP32 code..."
+  rows="10"></textarea>
 
         <label>YouTube Video Link (Optional)</label>
         <input type="url" id="youtubeLink"
@@ -852,6 +856,94 @@ function closeLearning() {
   delete container.dataset.lesson;
 }
 </script>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCrvPdXOt3Fa2C28-jI4HaoaeVioMavBIw",
+  authDomain: "robo-world-17.firebaseapp.com",
+  projectId: "robo-world-17",
+  storageBucket: "robo-world-17.firebasestorage.app",
+  messagingSenderId: "144855257303",
+  appId: "1:144855257303:web:6b90134274c6847e62a092",
+  measurementId: "G-5FPMCLCDQ6"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const communityForm = document.getElementById("communityForm");
+
+if (communityForm) {
+  communityForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = document.getElementById("submissionMessage");
+    const submitButton = document.getElementById("submitCommunityBtn");
+
+    const name = document.getElementById("submissionName").value.trim();
+    const creatorName = document.getElementById("creatorName").value.trim();
+    const description = document.getElementById("projectDescription").value.trim();
+    const type = document.getElementById("submissionType").value;
+
+    if (!name || !creatorName || !description || !["idea", "project"].includes(type)) {
+      message.textContent = "Please fill in all required fields.";
+      return;
+    }
+
+    const submission = {
+      name: name,
+      creatorName: creatorName,
+      description: description,
+      type: type,
+      status: "pending",
+      createdAt: serverTimestamp()
+    };
+
+    if (type === "project") {
+      submission.components =
+        document.getElementById("componentsUsed").value.trim();
+
+      submission.wiring =
+        document.getElementById("projectWiring").value.trim();
+
+      submission.code =
+        document.getElementById("arduinoCode").value.trim();
+    }
+
+    submitButton.disabled = true;
+    message.textContent = "Submitting your project...";
+
+    try {
+      await addDoc(collection(db, "submissions"), submission);
+
+      message.textContent =
+        "✅ Submitted successfully! Your submission is waiting for admin review.";
+
+      communityForm.reset();
+
+      const projectFields = document.getElementById("completeProjectFields");
+      if (projectFields) projectFields.style.display = "none";
+
+    } catch (error) {
+      console.error("Submission error:", error);
+      message.textContent =
+        "❌ Submission failed: " + error.message;
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+</script>
+
 <footer>
   <a href="about.html">About Us</a> |
   <a href="contact.html">Contact Us</a> |
