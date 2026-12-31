@@ -442,3 +442,105 @@ footer p {
     padding: 20px;
   }
 }
+
+/* ==============================
+   ROBO WORLD COMMUNITY SUBMISSION
+============================== */
+
+#submit-project {
+  padding: 50px 5%;
+}
+
+.submission-box {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #101e30;
+  border: 1px solid #28e0d0;
+  border-radius: 16px;
+  color: white;
+}
+
+.submission-box h3 {
+  color: #28e0d0;
+  margin-bottom: 20px;
+}
+
+.submission-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.submission-box button {
+  padding: 13px 18px;
+  background: #28e0d0;
+  color: #07111f;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submission-box button:hover {
+  background: #35a7ff;
+  transform: translateY(-2px);
+}
+
+#communityForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#communityForm label {
+  color: #28e0d0;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+#communityForm input,
+#communityForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  background: #07111f;
+  color: white;
+  border: 1px solid #29445e;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+#communityForm input:focus,
+#communityForm textarea:focus {
+  outline: none;
+  border-color: #28e0d0;
+}
+
+#communityForm input[type="file"] {
+  padding: 10px;
+}
+
+#communityForm button[type="submit"] {
+  margin-top: 20px;
+  padding: 15px;
+}
+
+#submissionMessage {
+  margin-top: 18px;
+  line-height: 1.6;
+  color: #28e0d0;
+}
+
+@media (max-width: 600px) {
+  .submission-box {
+    padding: 18px;
+  }
+
+  .submission-options {
+    grid-template-columns: 1fr;
+  }
+}
