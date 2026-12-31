@@ -16,9 +16,6 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356097950346640"
        crossorigin="anonymous"></script>
 
-</head>
-</html>
-
 <style>
 .language-box {
   display:flex;
@@ -278,6 +275,82 @@
   </div>
 
   <div id="learningDetails"></div>
+
+<!-- ROBO WORLD COMMUNITY SUBMISSION -->
+
+<section class="section" id="submit-project">
+
+  <p class="eyebrow">ROBO WORLD COMMUNITY</p>
+  <h2>Share Your Innovation 🤖</h2>
+
+  <p>
+    Have a new robotics idea or a completed project?
+    Share it with the ROBO WORLD community.
+  </p>
+
+  <div class="submission-box">
+
+    <h3>What do you want to submit?</h3>
+
+    <div class="submission-options">
+      <button type="button" onclick="selectSubmission('idea')">
+        💡 Submit an Idea
+      </button>
+
+      <button type="button" onclick="selectSubmission('project')">
+        🔧 Submit a Complete Project
+      </button>
+    </div>
+
+    <form id="communityForm">
+
+      <input type="hidden" id="submissionType" name="type">
+
+      <label>Idea / Project Name</label>
+      <input type="text" id="submissionName"
+        placeholder="Enter name" required>
+
+      <label>Creator Name</label>
+      <input type="text" id="creatorName"
+        placeholder="Enter your name" required>
+
+      <label>Describe Your Idea / Project</label>
+      <textarea id="projectDescription"
+        placeholder="Explain how your idea or project works..."
+        rows="5" required></textarea>
+
+      <div id="completeProjectFields" hidden>
+
+        <label>Components Used (Optional)</label>
+        <textarea id="componentsUsed"
+          placeholder="List components used..."
+          rows="3"></textarea>
+
+        <label>Wiring Diagram / Project Images (Optional)</label>
+        <input type="file" id="projectImages"
+          accept="image/*" multiple>
+
+        <label>Arduino Code (Optional)</label>
+        <textarea id="arduinoCode"
+          placeholder="Paste your Arduino code..."
+          rows="6"></textarea>
+
+        <label>YouTube Video Link (Optional)</label>
+        <input type="url" id="youtubeLink"
+          placeholder="https://youtube.com/...">
+
+      </div>
+
+      <button type="submit" id="submitCommunityBtn">
+        Submit to ROBO WORLD 🚀
+      </button>
+
+    </form>
+
+    <p id="submissionMessage"></p>
+
+  </div>
+
 </section>
 
 </main>
