@@ -544,3 +544,60 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+/* ROBO WORLD COMMUNITY HERO */
+
+.community-hero {
+  margin: 35px 5%;
+  padding: 55px 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #101e30, #07334a);
+  border: 1px solid #28e0d0;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 188, 212, 0.12);
+}
+
+.community-hero-content {
+  max-width: 900px;
+  margin: auto;
+}
+
+.community-hero h2 {
+  color: #28e0d0;
+  font-size: clamp(25px, 4vw, 40px);
+  margin: 15px 0;
+}
+
+.community-hero p {
+  line-height: 1.8;
+}
+
+.community-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.community-features div {
+  background: #172940;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #25445d;
+  color: white;
+}
+
+#communityStartButton {
+  background: #28e0d0;
+  color: #07111f;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#communityStartButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(40, 224, 208, 0.3);
+}
