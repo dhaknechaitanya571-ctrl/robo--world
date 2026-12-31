@@ -5842,3 +5842,19 @@ window.addEventListener("load", function () {
     }, 500);
   }
 });
+// ROBO WORLD Community Submission
+
+function selectSubmission(type) {
+  const typeInput = document.getElementById("submissionType");
+  const completeFields = document.getElementById("completeProjectFields");
+
+  if (!typeInput || !completeFields) {
+    alert("Submission form HTML missing!");
+    return;
+  }
+
+  typeInput.value = type;
+
+  completeFields.style.display =
+    type === "project" ? "block" : "none";
+}
