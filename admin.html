@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAYTRON Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#07111f;color:#fff}
+header{padding:20px;background:#101e30;border-bottom:1px solid #263c55}
+h1{margin:0;color:#28e0d0}
+main{max-width:850px;margin:35px auto;padding:18px}
+.card{background:#101e30;padding:24px;border-radius:15px;margin-bottom:20px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#28e0d0;color:#07111f;font-weight:bold;cursor:pointer}
+.hidden{display:none}
+.muted{color:#a9bbcc}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CHAYTRON 🤖</h1>
+<p>Private Admin Panel</p>
+</header>
+
+<main>
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+<p class="muted">Sign in with your authorized Google account.</p>
+<button id="loginBtn">Login with Google</button>
+<p id="message"></p>
+</div>
+
+<div class="card hidden" id="dashboard">
+<h2>Welcome, Admin!</h2>
+<p id="adminEmail"></p>
+<h3>ROBO WORLD Submissions</h3>
+
+<div id="submissionStats">
+  <p>⏳ Pending: <span id="pendingCount">0</span></p>
+  <p>✅ Approved: <span id="approvedCount">0</span></p>
+  <p>❌ Rejected: <span id="rejectedCount">0</span></p>
+</div>
+
+<div id="submissionsList">
+  <p class="muted">Loading submissions...</p>
+</div>
+<button id="logoutBtn">Logout</button>
+</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCrvPdXOt3Fa2C28-jI4HaoaeVioMavBIw",
+  authDomain: "robo-world-17.firebaseapp.com",
+  projectId: "robo-world-17",
+  storageBucket: "robo-world-17.firebasestorage.app",
+  messagingSenderId: "144855257303",
+  appId: "1:144855257303:web:6b90134274c6847e62a092",
+  measurementId: "G-5FPMCLCDQ6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+const db = getFirestore(app);
+
+const ADMIN_UID = "R3r10g5MYgQaHsMuGp5s7GCrKp93";
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+document.getElementById("loginBtn").onclick = async () => {
+  message.textContent = "Opening Google Login...";
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+async function loadSubmissions() {
+  const list = document.getElementById("submissionsList");
+
+  list.textContent = "Loading submissions...";
+
+  try {
+    const q = query(
+      collection(db, "submissions"),
+      orderBy("createdAt", "desc")
+    );
+
+    const snapshot = await getDocs(q);
+
+    let pending = 0;
+    let approved = 0;
+    let rejected = 0;
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+
+      if (data.status === "pending") pending++;
+      if (data.status === "approved") approved++;
+      if (data.status === "rejected") rejected++;
+    });
+
+    document.getElementById("pendingCount").textContent = pending;
+    document.getElementById("approvedCount").textContent = approved;
+    document.getElementById("rejectedCount").textContent = rejected;
+
+    if (snapshot.empty) {
+      list.textContent = "No projects submitted yet.";
+      return;
+    }
+
+    list.textContent = "Submissions loaded: " + snapshot.size;
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = "Error loading submissions: " + error.message;
+  }
+}
+onAuthStateChanged(auth, user => {
+  if (user && user.uid === ADMIN_UID) {
+    loginBox.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    document.getElementById("adminEmail").textContent = user.email;
+
+    loadSubmissions();
+
+  } else {
+    loginBox.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+
+    if (user) {
+      signOut(auth);
+      message.textContent = "Access Denied: You are not the Admin.";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
