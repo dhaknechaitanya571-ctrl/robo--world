@@ -5845,6 +5845,39 @@ window.addEventListener("load", function () {
 // ROBO WORLD Community Submission
 
 function selectSubmission(type) {
+  // ROBO WORLD Community Language
+function updateCommunityLanguage(lang) {
+
+  const communityText = {
+    en: {
+      eyebrow: "ROBO WORLD COMMUNITY",
+      title: "Your Idea. Your Project. Your Innovation! 🤖",
+      description: "Have a robotics idea or completed project? Share it with the ROBO WORLD community!",
+      button: "SUBMIT YOUR PROJECT 🚀"
+    },
+
+    mr: {
+      eyebrow: "ROBO WORLD समुदाय",
+      title: "तुमची कल्पना. तुमचा प्रोजेक्ट. तुमची नवीन निर्मिती! 🤖",
+      description: "तुमच्याकडे Robotics ची कल्पना किंवा पूर्ण प्रोजेक्ट आहे? तो ROBO WORLD समुदायासोबत शेअर करा!",
+      button: "तुमचा प्रोजेक्ट सबमिट करा 🚀"
+    },
+
+    hi: {
+      eyebrow: "ROBO WORLD समुदाय",
+      title: "आपका विचार। आपका प्रोजेक्ट। आपका नवाचार! 🤖",
+      description: "क्या आपके पास Robotics का कोई विचार या पूरा प्रोजेक्ट है? उसे ROBO WORLD समुदाय के साथ साझा करें!",
+      button: "अपना प्रोजेक्ट सबमिट करें 🚀"
+    }
+  };
+
+  const text = communityText[lang] || communityText.en;
+
+  document.getElementById("communityEyebrow").textContent = text.eyebrow;
+  document.getElementById("communityTitle").textContent = text.title;
+  document.getElementById("communityDescription").textContent = text.description;
+  document.getElementById("communityStartButton").textContent = text.button;
+}
   const typeInput = document.getElementById("submissionType");
   const completeFields = document.getElementById("completeProjectFields");
 
