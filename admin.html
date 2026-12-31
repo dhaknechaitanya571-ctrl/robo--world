@@ -5,64 +5,189 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHAYTRON Admin</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#07111f;color:#fff}
-header{padding:20px;background:#101e30;border-bottom:1px solid #263c55}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#07111f;
+  color:#fff;
+}
+header{
+  padding:20px;
+  background:#101e30;
+  border-bottom:1px solid #263c55;
+}
 h1{margin:0;color:#28e0d0}
-main{max-width:850px;margin:35px auto;padding:18px}
-.card{background:#101e30;padding:24px;border-radius:15px;margin-bottom:20px}
-button{padding:12px 18px;border:0;border-radius:8px;background:#28e0d0;color:#07111f;font-weight:bold;cursor:pointer}
-.hidden{display:none}
+main{max-width:1000px;margin:30px auto;padding:16px}
+.card{
+  background:#101e30;
+  padding:22px;
+  border-radius:15px;
+  margin-bottom:18px;
+  border:1px solid #263c55;
+}
+button{
+  padding:11px 16px;
+  border:0;
+  border-radius:8px;
+  background:#28e0d0;
+  color:#07111f;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
 .muted{color:#a9bbcc}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat{
+  background:#172940;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  border:1px solid #29415c;
+}
+.stat strong{display:block;font-size:28px;margin-top:8px}
+.stat.active{border:2px solid #28e0d0}
+.submission{
+  background:#172940;
+  padding:16px;
+  border-radius:12px;
+  margin:12px 0;
+  border:1px solid #29415c;
+}
+.submission h3{margin-top:0;color:#28e0d0}
+.detail{
+  background:#172940;
+  padding:18px;
+  border-radius:12px;
+  margin-top:18px;
+  overflow-wrap:anywhere;
+}
+.detail pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#07111f;
+  padding:14px;
+  border-radius:8px;
+  overflow-x:auto;
+}
+.field{margin:15px 0}
+.field strong{color:#28e0d0;display:block;margin-bottom:6px}
+.approve{background:#28c76f}
+.reject{background:#ff5c68;color:#fff}
+.star{
+  font-size:25px;
+  background:#263c55;
+  color:#ffd54a;
+}
+.star.selected{background:#57471b}
+#message{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr}
+  main{padding:10px}
+  .card{padding:15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>CHAYTRON 🤖</h1>
-<p>Private Admin Panel</p>
+  <h1>CHAYTRON 🤖</h1>
+  <p>Private Admin Panel</p>
 </header>
 
 <main>
+
 <div class="card" id="loginBox">
-<h2>Admin Login</h2>
-<p class="muted">Sign in with your authorized Google account.</p>
-<button id="loginBtn">Login with Google</button>
-<p id="message"></p>
+  <h2>Admin Login</h2>
+  <p class="muted">Sign in with your authorized Google account.</p>
+  <button id="loginBtn">Login with Google</button>
+  <p id="message"></p>
 </div>
 
-<div class="card hidden" id="dashboard">
-<h2>Welcome, Admin!</h2>
-<p id="adminEmail"></p>
-<h3>ROBO WORLD Submissions</h3>
+<div class="hidden" id="dashboard">
 
-<div id="submissionStats">
-  <p>⏳ Pending: <span id="pendingCount">0</span></p>
-  <p>✅ Approved: <span id="approvedCount">0</span></p>
-  <p>❌ Rejected: <span id="rejectedCount">0</span></p>
-</div>
+  <div class="card">
+    <h2>Welcome, Admin!</h2>
+    <p id="adminEmail" class="muted"></p>
 
-<div id="submissionsList">
-  <p class="muted">Loading submissions...</p>
-</div>
-<button id="logoutBtn">Logout</button>
+    <h2>ROBO WORLD Submissions</h2>
+
+    <div class="stats">
+      <div class="stat active" id="pendingStat" role="button" tabindex="0">
+        ⏳ Pending
+        <strong id="pendingCount">0</strong>
+      </div>
+
+      <div class="stat" id="approvedStat" role="button" tabindex="0">
+        ✅ Approved
+        <strong id="approvedCount">0</strong>
+      </div>
+
+      <div class="stat" id="rejectedStat" role="button" tabindex="0">
+        ❌ Rejected
+        <strong id="rejectedCount">0</strong>
+      </div>
+    </div>
+
+    <p id="dashboardMessage" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2 id="listTitle">⏳ Pending Submissions</h2>
+    <div id="submissionsList">
+      <p class="muted">Loading submissions...</p>
+    </div>
+  </div>
+
+  <div class="card hidden" id="detailsCard">
+    <h2>Submission Details</h2>
+    <div id="detailsContent"></div>
+  </div>
+
+  <div class="card">
+    <button id="refreshBtn">🔄 Refresh</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
 </div>
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup,
-  onAuthStateChanged, signOut
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
 import {
   getFirestore,
   collection,
   getDocs,
   query,
-  orderBy
+  orderBy,
+  doc,
+  updateDoc,
+  setDoc,
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+
 const firebaseConfig = {
   apiKey: "AIzaSyCrvPdXOt3Fa2C28-jI4HaoaeVioMavBIw",
   authDomain: "robo-world-17.firebaseapp.com",
@@ -75,27 +200,109 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
 const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
 
 const ADMIN_UID = "R3r10g5MYgQaHsMuGp5s7GCrKp93";
+
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
 const message = document.getElementById("message");
+const list = document.getElementById("submissionsList");
+const detailsCard = document.getElementById("detailsCard");
+const detailsContent = document.getElementById("detailsContent");
+
+let submissions = [];
+let currentFilter = "pending";
+let selectedSubmission = null;
+let selectedRating = 0;
+let busy = false;
+
+
+// LOGIN
 
 document.getElementById("loginBtn").onclick = async () => {
   message.textContent = "Opening Google Login...";
+
   try {
     await signInWithPopup(auth, provider);
-  } catch (error) {
-    message.textContent = error.message;
+  } catch(error) {
+    message.textContent = "Login error: " + error.message;
   }
 };
 
-document.getElementById("logoutBtn").onclick = () => signOut(auth);
-async function loadSubmissions() {
-  const list = document.getElementById("submissionsList");
 
+// LOGOUT
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+
+
+// FILTERS
+
+function setFilter(filter) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".stat").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  const statId = {
+    pending: "pendingStat",
+    approved: "approvedStat",
+    rejected: "rejectedStat"
+  };
+
+  document.getElementById(statId[filter]).classList.add("active");
+
+  const titles = {
+    pending: "⏳ Pending Submissions",
+    approved: "✅ Approved Submissions",
+    rejected: "❌ Rejected Submissions"
+  };
+
+  document.getElementById("listTitle").textContent = titles[filter];
+
+  detailsCard.classList.add("hidden");
+  selectedSubmission = null;
+
+  renderSubmissions();
+}
+
+document.getElementById("pendingStat").onclick =
+  () => setFilter("pending");
+
+document.getElementById("approvedStat").onclick =
+  () => setFilter("approved");
+
+document.getElementById("rejectedStat").onclick =
+  () => setFilter("rejected");
+
+
+// CREATE TEXT ELEMENT SAFELY
+
+function addField(parent, label, value, isCode = false) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "field";
+
+  const heading = document.createElement("strong");
+  heading.textContent = label;
+
+  const content = document.createElement(isCode ? "pre" : "p");
+  content.textContent =
+    value === undefined || value === null || value === ""
+      ? "Not provided"
+      : String(value);
+
+  wrapper.append(heading, content);
+  parent.appendChild(wrapper);
+}
+
+
+// LOAD SUBMISSIONS
+
+async function loadSubmissions() {
   list.textContent = "Loading submissions...";
 
   try {
@@ -106,52 +313,338 @@ async function loadSubmissions() {
 
     const snapshot = await getDocs(q);
 
-    let pending = 0;
-    let approved = 0;
-    let rejected = 0;
+    submissions = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
 
-    snapshot.forEach(doc => {
-      const data = doc.data();
+    document.getElementById("pendingCount").textContent =
+      submissions.filter(x => x.status === "pending").length;
 
-      if (data.status === "pending") pending++;
-      if (data.status === "approved") approved++;
-      if (data.status === "rejected") rejected++;
-    });
+    document.getElementById("approvedCount").textContent =
+      submissions.filter(x => x.status === "approved").length;
 
-    document.getElementById("pendingCount").textContent = pending;
-    document.getElementById("approvedCount").textContent = approved;
-    document.getElementById("rejectedCount").textContent = rejected;
+    document.getElementById("rejectedCount").textContent =
+      submissions.filter(x => x.status === "rejected").length;
 
-    if (snapshot.empty) {
-      list.textContent = "No projects submitted yet.";
-      return;
-    }
+    document.getElementById("dashboardMessage").textContent =
+      "Total submissions: " + submissions.length;
 
-    list.textContent = "Submissions loaded: " + snapshot.size;
+    renderSubmissions();
 
-  } catch (error) {
+  } catch(error) {
     console.error(error);
     list.textContent = "Error loading submissions: " + error.message;
   }
 }
+
+
+// DISPLAY FILTERED LIST
+
+function renderSubmissions() {
+  list.replaceChildren();
+
+  const filtered = submissions.filter(
+    item => item.status === currentFilter
+  );
+
+  if(filtered.length === 0) {
+    list.textContent = "No " + currentFilter + " submissions found.";
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "submission";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name || "Untitled Submission";
+
+    const creator = document.createElement("p");
+    creator.textContent = "Creator: " + (item.creatorName || "Unknown");
+
+    const type = document.createElement("p");
+    type.textContent = "Type: " + (item.type || "Unknown");
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + item.status;
+
+    const openButton = document.createElement("button");
+    openButton.textContent = "View Full Details";
+    openButton.onclick = () => showDetails(item.id);
+
+    card.append(title, creator, type, status, openButton);
+    list.appendChild(card);
+  });
+}
+
+
+// SHOW FULL DETAILS
+
+function showDetails(id) {
+  const item = submissions.find(x => x.id === id);
+
+  if(!item) return;
+
+  selectedSubmission = item;
+  selectedRating = Number(item.rating) || 0;
+
+  detailsCard.classList.remove("hidden");
+  detailsContent.replaceChildren();
+
+  addField(detailsContent, "Project / Idea Name", item.name);
+  addField(detailsContent, "Creator Name", item.creatorName);
+  addField(detailsContent, "Submission Type", item.type);
+  addField(detailsContent, "Description", item.description);
+  addField(detailsContent, "Components Used", item.components);
+  addField(detailsContent, "Wiring Details", item.wiring);
+  addField(detailsContent, "Arduino Code", item.code, true);
+  addField(detailsContent, "Current Status", item.status);
+
+  const ratingHeading = document.createElement("h3");
+  ratingHeading.textContent = "Admin Rating";
+  detailsContent.appendChild(ratingHeading);
+
+  const ratingText = document.createElement("p");
+  ratingText.id = "ratingText";
+  detailsContent.appendChild(ratingText);
+
+  const stars = document.createElement("div");
+
+  for(let i = 1; i <= 5; i++) {
+    const star = document.createElement("button");
+    star.className = "star" + (i <= selectedRating ? " selected" : "");
+    star.textContent = "★";
+    star.setAttribute("aria-label", "Rate " + i + " stars");
+
+    star.onclick = () => {
+      selectedRating = i;
+
+      stars.querySelectorAll("button").forEach((button, index) => {
+        button.classList.toggle("selected", index < i);
+      });
+
+      ratingText.textContent = "Selected rating: " + i + "/5";
+    };
+
+    stars.appendChild(star);
+  }
+
+  detailsContent.appendChild(stars);
+
+  ratingText.textContent =
+    selectedRating
+      ? "Current rating: " + selectedRating + "/5"
+      : "No rating given yet.";
+
+  const saveRatingButton = document.createElement("button");
+  saveRatingButton.textContent = "Save Rating ⭐";
+  saveRatingButton.onclick = saveRating;
+  detailsContent.appendChild(saveRatingButton);
+
+  const actionArea = document.createElement("div");
+  actionArea.className = "field";
+
+  if(item.status === "pending") {
+    const approveButton = document.createElement("button");
+    approveButton.className = "approve";
+    approveButton.textContent = "✅ Approve & Publish";
+    approveButton.onclick = approveSubmission;
+
+    const rejectButton = document.createElement("button");
+    rejectButton.className = "reject";
+    rejectButton.textContent = "❌ Reject";
+    rejectButton.onclick = rejectSubmission;
+
+    actionArea.append(approveButton, rejectButton);
+  }
+
+  detailsContent.appendChild(actionArea);
+
+  const closeButton = document.createElement("button");
+  closeButton.textContent = "Close Details";
+  closeButton.onclick = () => {
+    detailsCard.classList.add("hidden");
+    selectedSubmission = null;
+  };
+
+  detailsContent.appendChild(closeButton);
+
+  detailsCard.scrollIntoView({behavior:"smooth"});
+}
+
+
+// SAVE RATING
+
+async function saveRating() {
+  if(!selectedSubmission || busy) return;
+
+  if(selectedRating < 1 || selectedRating > 5) {
+    alert("Please select a rating from 1 to 5 stars.");
+    return;
+  }
+
+  busy = true;
+
+  try {
+    await updateDoc(
+      doc(db, "submissions", selectedSubmission.id),
+      { rating: selectedRating }
+    );
+
+    selectedSubmission.rating = selectedRating;
+
+    alert("Rating saved successfully!");
+
+    await loadSubmissions();
+    showDetails(selectedSubmission.id);
+
+  } catch(error) {
+    alert("Rating error: " + error.message);
+  } finally {
+    busy = false;
+  }
+}
+
+
+// APPROVE AND PUBLISH
+
+async function approveSubmission() {
+  if(!selectedSubmission || busy) return;
+
+  if(selectedRating < 1 || selectedRating > 5) {
+    alert("Please give a rating from 1 to 5 stars first.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Are you sure you want to approve and publish this project?"
+  );
+
+  if(!confirmed) return;
+
+  busy = true;
+
+  const item = selectedSubmission;
+
+  try {
+    const publishedData = {
+      name: item.name || "",
+      creatorName: item.creatorName || "",
+      description: item.description || "",
+      type: item.type || "project",
+      components: item.components || "",
+      wiring: item.wiring || "",
+      code: item.code || "",
+      rating: selectedRating,
+      status: "approved",
+      createdAt: item.createdAt || null
+    };
+
+    await setDoc(
+      doc(db, "publishedProjects", item.id),
+      publishedData
+    );
+
+    await updateDoc(
+      doc(db, "submissions", item.id),
+      {
+        status: "approved",
+        rating: selectedRating
+      }
+    );
+
+    alert("Project approved and published successfully!");
+
+    selectedSubmission = null;
+    detailsCard.classList.add("hidden");
+
+    await loadSubmissions();
+
+  } catch(error) {
+    console.error(error);
+    alert("Approval error: " + error.message);
+  } finally {
+    busy = false;
+  }
+}
+
+
+// REJECT SUBMISSION
+
+async function rejectSubmission() {
+  if(!selectedSubmission || busy) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to reject this submission?"
+  );
+
+  if(!confirmed) return;
+
+  busy = true;
+
+  const item = selectedSubmission;
+
+  try {
+    await updateDoc(
+      doc(db, "submissions", item.id),
+      {
+        status: "rejected"
+      }
+    );
+
+    await deleteDoc(
+      doc(db, "publishedProjects", item.id)
+    );
+
+    alert("Submission rejected.");
+
+    selectedSubmission = null;
+    detailsCard.classList.add("hidden");
+
+    await loadSubmissions();
+
+  } catch(error) {
+    console.error(error);
+    alert("Reject error: " + error.message);
+  } finally {
+    busy = false;
+  }
+}
+
+
+// REFRESH
+
+document.getElementById("refreshBtn").onclick = loadSubmissions;
+
+
+// AUTHENTICATION CHECK
+
 onAuthStateChanged(auth, user => {
-  if (user && user.uid === ADMIN_UID) {
+
+  if(user && user.uid === ADMIN_UID) {
+
     loginBox.classList.add("hidden");
     dashboard.classList.remove("hidden");
-    document.getElementById("adminEmail").textContent = user.email;
+
+    document.getElementById("adminEmail").textContent =
+      user.email || "";
 
     loadSubmissions();
 
   } else {
+
     loginBox.classList.remove("hidden");
     dashboard.classList.add("hidden");
 
-    if (user) {
+    if(user) {
       signOut(auth);
-      message.textContent = "Access Denied: You are not the Admin.";
+      message.textContent =
+        "Access Denied: You are not the Admin.";
     }
   }
 });
+
 </script>
 
 </body>
