@@ -5774,7 +5774,8 @@ void loop(){
  Serial.print(" Light: ");Serial.println(analogRead(ldr));
  delay(300);
 }`
-},
+}
+)
 
 function showProject(id) {
   const project = projects.find(item => Number(item.id) === Number(id));
@@ -5794,7 +5795,6 @@ function showProject(id) {
 
   const t = translations[currentLanguage];
 
-  // Text किंवा Array दोन्ही स्वरूप स्वीकारतो
   const components = Array.isArray(project.components)
     ? project.components
     : [project.components || "Not provided"];
@@ -5826,68 +5826,80 @@ function showProject(id) {
     <button type="button" onclick="copyProjectCode(${project.id})">
       Copy Arduino Code
     </button>
+
+    <button type="button" onclick="shareProject(${project.id})">
+      📤 Share Project
+    </button>
   `;
 
   modal.style.display = "block";
-})
-// ROBO WORLD Loading Screen
-window.addEventListener("load", function () {
-  const loader = document.getElementById("roboLoader");
+}
 
-  if (loader) {
-    loader.classList.add("hide");
-
-    setTimeout(function () {
-      loader.style.display = "none";
-    }, 500);
-  }
-});
-// ROBO WORLD Community Submission
-
-function selectSubmission(type) {
-  // ROBO WORLD Community Language
-function updateCommunityLanguage(lang) {
-
-  const communityText = {
-    en: {
-      eyebrow: "ROBO WORLD COMMUNITY",
-      title: "Your Idea. Your Project. Your Innovation! 🤖",
-      description: "Have a robotics idea or completed project? Share it with the ROBO WORLD community!",
-      button: "SUBMIT YOUR PROJECT 🚀"
-    },
-
-    mr: {
-      eyebrow: "ROBO WORLD समुदाय",
-      title: "तुमची कल्पना. तुमचा प्रोजेक्ट. तुमची नवीन निर्मिती! 🤖",
-      description: "तुमच्याकडे Robotics ची कल्पना किंवा पूर्ण प्रोजेक्ट आहे? तो ROBO WORLD समुदायासोबत शेअर करा!",
-      button: "तुमचा प्रोजेक्ट सबमिट करा 🚀"
-    },
-
-    hi: {
-      eyebrow: "ROBO WORLD समुदाय",
-      title: "आपका विचार। आपका प्रोजेक्ट। आपका नवाचार! 🤖",
-      description: "क्या आपके पास Robotics का कोई विचार या पूरा प्रोजेक्ट है? उसे ROBO WORLD समुदाय के साथ साझा करें!",
-      button: "अपना प्रोजेक्ट सबमिट करें 🚀"
+// SHARE PROJECT FUNCTION
+function shareProject(id) {
+    if (typeof projects === "undefined" || !Array.isArray(projects)) {
+        console.error("Projects array is not defined!");
+        return;
     }
-  };
 
-  const text = communityText[lang] || communityText.en;
+    const project = projects.find(item => Number(item.id) === Number(id));
 
-  document.getElementById("communityEyebrow").textContent = text.eyebrow;
-  document.getElementById("communityTitle").textContent = text.title;
-  document.getElementById("communityDescription").textContent = text.description;
-  document.getElementById("communityStartButton").textContent = text.button;
+    if (!project) {
+        alert("Project not found!");
+        return;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", id);
+
+    const shareData = {
+        title: `${project.name} | ROBO WORLD`,
+        text: "Check out this robotics project on ROBO WORLD!",
+        url: url.href
+    };
+
+    if (typeof navigator.share === "function") {
+        navigator.share(shareData).catch(error => {
+            console.log("Sharing cancelled or failed:", error);
+        });
+    } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url.href)
+            .then(() => alert("Project link copied!"))
+            .catch(() => alert("Link copy failed!"));
+    } else {
+        alert("Project link: " + url.href);
+    }
 }
-  const typeInput = document.getElementById("submissionType");
-  const completeFields = document.getElementById("completeProjectFields");
 
-  if (!typeInput || !completeFields) {
-    alert("Submission form HTML missing!");
-    return;
-  }
+// ROBO WORLD LOADING SCREEN
+window.addEventListener("load", function () {
+    const loader = document.getElementById("roboLoader");
+    if (loader) {
+        loader.classList.add("hide");
+        setTimeout(function () {
+            loader.style.display = "none";
+        }, 500);
+    }
+});
 
-  typeInput.value = type;
+// ROBO WORLD COMMUNITY SUBMISSION
+function selectSubmission(type) {
+    const typeInput = document.getElementById("submissionType");
+    const completeFields = document.getElementById("completeProjectFields");
 
-  completeFields.style.display =
-    type === "project" ? "block" : "none";
+    if (!typeInput || !completeFields) {
+        console.error("Submission form HTML elements missing!");
+        return;
+    }
+
+    typeInput.value = type;
+    completeFields.style.display = (type === "project") ? "block" : "none";
 }
+// AUTO OPEN SHARED PROJECT
+window.addEventListener("DOMContentLoaded", function () {
+    const projectId = new URLSearchParams(window.location.search).get("project");
+
+    if (projectId) {
+        showProject(projectId);
+    }
+});
