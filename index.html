@@ -278,6 +278,37 @@
 
 <!-- ROBO WORLD COMMUNITY SUBMISSION -->
 
+<!-- ROBO WORLD COMMUNITY HERO BANNER -->
+<section class="community-hero" id="communityHero">
+  <div class="community-hero-content">
+    <p class="eyebrow" id="communityEyebrow">
+      ROBO WORLD COMMUNITY
+    </p>
+
+    <h2 id="communityTitle">
+      Your Idea. Your Project. Your Innovation! 🤖
+    </h2>
+
+    <p id="communityDescription">
+      Have a robotics idea or completed project?
+      Share it with the ROBO WORLD community!
+    </p>
+
+    <div class="community-features">
+      <div>💡 Share Ideas</div>
+      <div>🔧 Share Complete Projects</div>
+      <div>💻 Share Wiring & Code</div>
+      <div>🚀 Share Projects 1–300</div>
+    </div>
+
+    <button type="button"
+      onclick="document.getElementById('submit-project').scrollIntoView({behavior:'smooth'})"
+      id="communityStartButton">
+      SUBMIT YOUR PROJECT 🚀
+    </button>
+  </div>
+</section>
+
 <section class="section" id="submit-project">
 
   <p class="eyebrow">ROBO WORLD COMMUNITY</p>
@@ -733,6 +764,34 @@ function changeSiteLanguage(lang) {
   if (details && details.dataset.lesson) {
     openLearning(details.dataset.lesson);
   }
+
+  const communityText = {
+    en: {
+      eyebrow: "ROBO WORLD COMMUNITY",
+      title: "Your Idea. Your Project. Your Innovation! 🤖",
+      description: "Have a robotics idea or completed project? Share it with the ROBO WORLD community!",
+      button: "SUBMIT YOUR PROJECT 🚀"
+    },
+    mr: {
+      eyebrow: "ROBO WORLD समुदाय",
+      title: "तुमची कल्पना. तुमचा प्रोजेक्ट. तुमची नवीन निर्मिती! 🤖",
+      description: "तुमच्याकडे Robotics ची कल्पना किंवा पूर्ण प्रोजेक्ट आहे? तो ROBO WORLD समुदायासोबत शेअर करा!",
+      button: "तुमचा प्रोजेक्ट सबमिट करा 🚀"
+    },
+    hi: {
+      eyebrow: "ROBO WORLD समुदाय",
+      title: "आपका विचार। आपका प्रोजेक्ट। आपका नवाचार! 🤖",
+      description: "क्या आपके पास Robotics का कोई विचार या पूरा प्रोजेक्ट है? उसे ROBO WORLD समुदाय के साथ साझा करें!",
+      button: "अपना प्रोजेक्ट सबमिट करें 🚀"
+    }
+  };
+
+  const text = communityText[lang] || communityText.en;
+
+  document.getElementById("communityEyebrow").textContent = text.eyebrow;
+  document.getElementById("communityTitle").textContent = text.title;
+  document.getElementById("communityDescription").textContent = text.description;
+  document.getElementById("communityStartButton").textContent = text.button;
 }
 
 function openLearning(category) {
